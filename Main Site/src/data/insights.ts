@@ -1,0 +1,268 @@
+import type { Insight, InsightCategory } from '@/types/content'
+
+// TODO: confirm with Diplopharma — placeholder articles; replace with approved news content.
+
+export const insightCategories: InsightCategory[] = [
+  'Science',
+  'Company',
+  'Patients',
+  'Responsibility',
+  'Partnerships',
+]
+
+export const insights: Insight[] = [
+  {
+    slug: 'mapping-the-tumor-microenvironment',
+    title: 'Mapping the tumor microenvironment, one cell at a time',
+    excerpt:
+      'Single-cell tools are changing how we see cancer. Our teams explain what that means for designing the next generation of therapies.',
+    category: 'Science',
+    date: '2026-11-12',
+    author: 'Diplopharma R&D',
+    featured: true,
+    areas: ['oncology'],
+    image: {
+      src: null,
+      alt: 'Fluorescent microscopy of tumor cells',
+      hint: 'Microscopy image',
+      art: 'cells',
+    },
+    body: [
+      {
+        type: 'p',
+        text: 'For decades, cancer research looked at tumors as a single mass. Today we can study them cell by cell, and the picture is far richer than we imagined.',
+      },
+      {
+        type: 'p',
+        text: 'Within one tumor there are cancer cells, immune cells, blood vessels and supporting tissue, all signaling to one another. That neighborhood, the tumor microenvironment, often decides whether a therapy works.',
+      },
+      { type: 'h2', text: 'Why single-cell data matters' },
+      {
+        type: 'p',
+        text: 'Single-cell sequencing lets researchers see which genes are active in each individual cell. Patterns that were averaged away before become visible.',
+      },
+      {
+        type: 'ul',
+        items: [
+          'Spot rare cell populations that resist treatment',
+          'Understand how immune cells are kept out of a tumor',
+          'Find biomarkers that predict response earlier',
+        ],
+      },
+      {
+        type: 'quote',
+        text: 'The more precisely we can describe a tumor, the more precisely we can treat it.',
+        cite: 'Head of Oncology Research',
+      },
+      { type: 'h2', text: 'From insight to medicine' },
+      {
+        type: 'p',
+        text: 'These insights feed directly into how we choose targets and design clinical studies. The goal is simple: the right therapy, for the right patient, sooner.',
+      },
+    ],
+  },
+  {
+    slug: 'ai-in-early-discovery',
+    title: 'Where AI is genuinely helping early drug discovery',
+    excerpt:
+      'Machine learning is not a shortcut, but it is a powerful new instrument. A look at where it is adding real value in our labs.',
+    category: 'Science',
+    date: '2026-10-28',
+    author: 'Digital & AI Research',
+    featured: true,
+    image: {
+      src: null,
+      alt: 'Scientist reviewing molecular models on a large display',
+      hint: 'Data science photo',
+      art: 'molecule',
+    },
+    body: [
+      {
+        type: 'p',
+        text: 'Artificial intelligence gets a lot of attention in drug discovery. Inside our labs, the conversation is more practical: where does it help scientists make better decisions?',
+      },
+      { type: 'h2', text: 'Three places it is working today' },
+      {
+        type: 'ul',
+        items: [
+          'Prioritizing which molecules to synthesize next',
+          'Predicting properties such as solubility before lab testing',
+          'Finding patterns in large imaging datasets',
+        ],
+      },
+      {
+        type: 'p',
+        text: 'In each case, models suggest and scientists decide. Every prediction is checked against experimental data.',
+      },
+      {
+        type: 'quote',
+        text: 'AI does not replace the experiment. It helps us choose better experiments.',
+      },
+    ],
+  },
+  {
+    slug: 'access-programs-update',
+    title: 'Expanding access to essential medicines',
+    excerpt:
+      'An update on our access programs and what we are learning from partners on the ground.',
+    category: 'Responsibility',
+    date: '2026-09-30',
+    author: 'Global Access Team',
+    image: {
+      src: null,
+      alt: 'Community health worker visiting a rural clinic',
+      hint: 'Field photo',
+      art: 'capsule',
+    },
+    body: [
+      {
+        type: 'p',
+        text: 'Discovering a medicine is only half the work. It also has to reach the people who need it, wherever they live.',
+      },
+      {
+        type: 'p',
+        text: 'This year our access programs grew to include new partners and new countries. We share what is working, and what we still need to improve.',
+      },
+      { type: 'h2', text: 'Listening first' },
+      {
+        type: 'p',
+        text: 'Every program begins with conversations with local health systems, clinicians and patient groups. Their insight shapes pricing, supply and training.',
+      },
+    ],
+  },
+  {
+    slug: 'new-research-collaboration',
+    title: 'A new research collaboration in immunology',
+    excerpt:
+      'We are joining forces with an academic partner to study the biology of chronic inflammation.',
+    category: 'Partnerships',
+    date: '2026-09-04',
+    author: 'Diplopharma Newsroom',
+    areas: ['immunology'],
+    image: {
+      src: null,
+      alt: 'Researchers from two organizations meeting in a lab',
+      hint: 'Partnership photo',
+      art: 'bubbles',
+    },
+    body: [
+      {
+        type: 'p',
+        text: 'Diplopharma has entered a multi-year research collaboration focused on the immune pathways behind chronic inflammatory disease.',
+      },
+      {
+        type: 'p',
+        text: 'The partnership combines academic expertise in immune biology with our experience in translational science and clinical development.',
+      },
+    ],
+  },
+  {
+    slug: 'clinical-trial-diversity',
+    title: 'Why clinical trials should look like the patients they serve',
+    excerpt:
+      'Diverse trial populations lead to better evidence. Here is how we are changing the way we design and run studies.',
+    category: 'Patients',
+    date: '2026-08-19',
+    author: 'Clinical Development',
+    areas: ['cardiovascular', 'metabolic-health'],
+    image: {
+      src: null,
+      alt: 'Clinical research nurse with a patient',
+      hint: 'Clinic photo',
+      art: 'sphere',
+    },
+    body: [
+      {
+        type: 'p',
+        text: 'Medicines are used by people of every age, background and ancestry. The studies that test them should reflect that.',
+      },
+      {
+        type: 'ul',
+        items: [
+          'Choosing trial sites closer to under-represented communities',
+          'Reducing travel and time burden for participants',
+          'Publishing diversity goals for each late-stage study',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'manufacturing-energy',
+    title: 'Cutting energy use across our manufacturing network',
+    excerpt:
+      'Small engineering changes are adding up to a meaningful drop in our carbon footprint.',
+    category: 'Responsibility',
+    date: '2026-07-22',
+    author: 'Operations',
+    image: {
+      src: null,
+      alt: 'Clean pharmaceutical manufacturing line',
+      hint: 'Manufacturing photo',
+      art: 'petri',
+    },
+    body: [
+      {
+        type: 'p',
+        text: 'Manufacturing medicines takes energy. Our engineering teams have been working site by site to use less of it.',
+      },
+      {
+        type: 'p',
+        text: 'Heat recovery, smarter air handling and renewable electricity contracts are all part of the plan.',
+      },
+    ],
+  },
+  {
+    slug: 'neuroscience-patient-advisors',
+    title: 'Patient advisors are shaping our neuroscience research',
+    excerpt:
+      'People living with neurological conditions now advise our teams from the earliest stages of research.',
+    category: 'Patients',
+    date: '2026-06-10',
+    author: 'Neuroscience Research',
+    areas: ['neuroscience'],
+    image: {
+      src: null,
+      alt: 'Patient advisory group in discussion',
+      hint: 'Advisory board photo',
+      art: 'dna',
+    },
+    body: [
+      {
+        type: 'p',
+        text: 'We have formed a patient advisory group to help our neuroscience teams understand what matters most in daily life.',
+      },
+      {
+        type: 'p',
+        text: 'Their input already influences which outcomes we measure in clinical studies.',
+      },
+    ],
+  },
+  {
+    slug: 'annual-update',
+    title: 'Our year in science: highlights and what comes next',
+    excerpt:
+      'A look back at the milestones across our research programs, and the questions we are excited to tackle next.',
+    category: 'Company',
+    date: '2026-05-15',
+    author: 'Office of the CEO',
+    image: {
+      src: null,
+      alt: 'Diplopharma team gathered in the research centre atrium',
+      hint: 'Team photo',
+      art: 'molecule',
+    },
+    body: [
+      {
+        type: 'p',
+        text: 'It has been a year of steady progress across our pipeline and our partnerships.',
+      },
+      {
+        type: 'p',
+        text: 'More importantly, it has been a year in which we listened more closely to patients and the clinicians who care for them.',
+      },
+    ],
+  },
+]
+
+export const getInsight = (slug: string): Insight | undefined =>
+  insights.find((insight) => insight.slug === slug)

@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /hcp
+
+Sitemap: https://www.diplopharma.com/sitemap.xml

@@ -1,0 +1,175 @@
+import type { IconName } from '@/lib/icons'
+
+/** Names of the built-in glass illustrations used when no photo/render file exists yet. */
+export type ArtName = 'molecule' | 'capsule' | 'petri' | 'dna' | 'bubbles' | 'sphere' | 'cells'
+
+/**
+ * An image slot. `src` stays `null` until a real file is dropped into
+ * `public/images/`; the layout then shows a soft branded placeholder instead.
+ */
+export interface ImageRef {
+  /** WebP/JPEG path under /public, e.g. "/images/hero-lab.webp" */
+  src: string | null
+  /** Optional AVIF version of the same image */
+  avif?: string
+  alt: string
+  /** What the final photo/render should show — printed on the placeholder. */
+  hint: string
+  art?: ArtName
+  width?: number
+  height?: number
+}
+
+export interface NavItem {
+  label: string
+  to: string
+}
+
+export interface Stat {
+  value: number
+  suffix?: string
+  prefix?: string
+  label: string
+}
+
+export interface IconItem {
+  icon: IconName
+  title: string
+  body: string
+}
+
+export type TherapeuticAreaSlug =
+  | 'oncology'
+  | 'cardiovascular'
+  | 'immunology'
+  | 'neuroscience'
+  | 'metabolic-health'
+  | 'infectious-diseases'
+
+export interface TherapeuticArea {
+  slug: TherapeuticAreaSlug
+  title: string
+  short: string
+  heading: string
+  body: string
+  overview: string[]
+  subTopics: { title: string; body: string }[]
+  icon: IconName
+  /** % position of the hotspot on the body-map illustration */
+  hotspot: { x: number; y: number }
+  hotspotLabel: string
+  image: ImageRef
+  art: ArtName
+}
+
+export type Phase = 'discovery' | 'preclinical' | 'phase1' | 'phase2' | 'phase3' | 'regulatory'
+
+export interface PipelineProgram {
+  code: string
+  name?: string
+  modality: string
+  indication: string
+  area: TherapeuticAreaSlug
+  phase: Phase
+  partner?: string
+  summary: string
+}
+
+export interface Story {
+  slug: string
+  name: string
+  title: string
+  caption: string
+  duration: string
+  quote: string
+  image: ImageRef
+  /** MP4/HLS URL or YouTube/Vimeo embed URL. Empty until the film is produced. */
+  videoUrl?: string
+}
+
+export type InsightCategory = 'Science' | 'Company' | 'Patients' | 'Responsibility' | 'Partnerships'
+
+export type ArticleBlock =
+  | { type: 'p'; text: string }
+  | { type: 'h2'; text: string }
+  | { type: 'quote'; text: string; cite?: string }
+  | { type: 'ul'; items: string[] }
+
+export interface Insight {
+  slug: string
+  title: string
+  excerpt: string
+  category: InsightCategory
+  date: string // ISO yyyy-mm-dd
+  author: string
+  image: ImageRef
+  areas?: TherapeuticAreaSlug[]
+  featured?: boolean
+  body: ArticleBlock[]
+}
+
+export interface Faq {
+  question: string
+  answer: string
+}
+
+export type EmploymentType = 'Full-time' | 'Part-time' | 'Contract' | 'Internship'
+
+export interface Job {
+  slug: string
+  title: string
+  department: string
+  location: string
+  type: EmploymentType
+  posted: string // ISO
+  summary: string
+  responsibilities: string[]
+  requirements: string[]
+  applyUrl: string
+}
+
+export interface Leader {
+  name: string
+  role: string
+  bio: string[]
+  image: ImageRef
+}
+
+export interface Office {
+  name: string
+  kind: 'Headquarters' | 'Research' | 'Manufacturing' | 'Commercial office'
+  address: string[]
+  phone?: string
+  email?: string
+  /** For the embedded map: [lat, lon] */
+  coords?: [number, number]
+}
+
+export interface Milestone {
+  year: string
+  title: string
+  body: string
+}
+
+export interface ResponsibilityPillar {
+  id: string
+  icon: IconName
+  title: string
+  body: string
+  art: ArtName
+  points?: string[]
+}
+
+export interface DownloadLink {
+  label: string
+  meta: string
+  href: string
+}
+
+export interface LegalDoc {
+  slug: 'privacy' | 'terms' | 'cookies' | 'accessibility'
+  title: string
+  updated: string
+  intro: string
+  sections: { heading: string; body: string[] }[]
+}

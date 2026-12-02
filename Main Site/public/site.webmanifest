@@ -1,0 +1,10 @@
+{
+  "name": "Diplopharma",
+  "short_name": "Diplopharma",
+  "description": "Advancing medicine. Improving lives.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F5F9FC",
+  "theme_color": "#F5F9FC",
+  "icons": [{ "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}
