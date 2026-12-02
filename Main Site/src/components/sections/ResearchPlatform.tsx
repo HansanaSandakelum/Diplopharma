@@ -33,7 +33,7 @@ function PlatformCard({ title, body, art }: { title: string; body: string; art: 
     <div
       onMouseMove={onMove}
       onMouseLeave={reset}
-      className="group relative flex h-full flex-col overflow-hidden rounded-[var(--radius-card)] border border-line bg-white p-8 shadow-card transition-[box-shadow,border-color] duration-300 hover:border-brand-200 hover:shadow-card-hover md:min-h-[340px] md:p-10"
+      className="group relative flex h-full flex-col overflow-hidden rounded-[var(--radius-card)] border border-line bg-[linear-gradient(155deg,white_45%,var(--color-brand-50))] p-8 shadow-card transition-[box-shadow,border-color] duration-300 hover:border-brand-200 hover:shadow-card-hover md:min-h-[340px] md:p-10"
     >
       <div className="order-2 md:order-1 md:max-w-[58%]">
         <h3 className="text-h3">{title}</h3>
@@ -41,7 +41,7 @@ function PlatformCard({ title, body, art }: { title: string; body: string; art: 
       </div>
       <motion.div
         aria-hidden="true"
-        className="order-1 mx-auto mb-6 w-1/2 [perspective:800px] md:absolute md:right-[-6%] md:bottom-[-8%] md:mb-0 md:w-[52%]"
+        className="order-1 mx-auto mb-6 w-1/2 [perspective:800px] md:absolute md:right-[3%] md:bottom-[5%] md:mb-0 md:w-[46%]"
         style={{ rotateX, rotateY }}
       >
         <Float duration={7.5} distance={6}>

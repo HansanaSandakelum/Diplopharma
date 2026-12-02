@@ -88,9 +88,9 @@ export function HomeHero() {
                 className="aspect-[4/5] w-full sm:aspect-[5/5] lg:aspect-[4/5]"
               />
             </Parallax>
-            <Float className="absolute -bottom-8 -left-6 w-36 sm:w-44" delay={1} duration={6.5}>
-              <GlassArt name="capsule" />
-            </Float>
+            {/* <Float className="absolute -bottom-8 -left-6 w-36 sm:w-44" delay={1} duration={6.5}>
+              <GlassArt name="capsule" priority />
+            </Float> */}
           </motion.div>
         </div>
       </Container>

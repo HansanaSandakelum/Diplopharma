@@ -80,7 +80,7 @@ export function PageHero({
           >
             {aside ?? (
               <Float className="mx-auto max-w-sm lg:max-w-md">
-                <GlassArt name={art!} />
+                <GlassArt name={art!} priority />
               </Float>
             )}
           </motion.div>

@@ -3,9 +3,9 @@ import { cn } from '@/lib/cn'
 import type { ArtName } from '@/types/content'
 
 /*
- * Vector stand-ins for the frosted-glass 3D renders described in the brief
- * (Appendix A). They keep every layout looking finished until the real renders
- * are dropped into /public/images, and they stay crisp at any size.
+ * Frosted-glass art. `GlassArt` shows the 3D renders in /public/images/art by
+ * default; the SVG drawings below are the lightweight `variant="vector"` and
+ * the placeholder inside <Media> while a photo is missing.
  * All of them are decorative: aria-hidden, no alt text needed.
  */
 
@@ -544,7 +544,45 @@ const registry: Record<ArtName, (props: ArtProps) => JSX.Element> = {
   cells: GlassCells,
 }
 
-export function GlassArt({ name, className }: { name: ArtName; className?: string }) {
+/** Pre-rendered 3D glass objects with real transparency, in /public/images/art. */
+const renders: Record<ArtName, { w: number; h: number }> = {
+  molecule: { w: 1000, h: 809 },
+  dna: { w: 1000, h: 825 },
+  capsule: { w: 1000, h: 756 },
+  petri: { w: 1000, h: 726 },
+  sphere: { w: 1000, h: 857 },
+  bubbles: { w: 1000, h: 656 },
+  cells: { w: 1000, h: 748 },
+}
+
+interface GlassArtProps {
+  name: ArtName
+  className?: string
+  /** `render` (default) shows the 3D glass image; `vector` the lightweight SVG drawing. */
+  variant?: 'render' | 'vector'
+  /** Load straight away (above-the-fold art) instead of lazily. */
+  priority?: boolean
+}
+
+export function GlassArt({ name, className, variant = 'render', priority }: GlassArtProps) {
+  if (variant === 'render') {
+    const { w, h } = renders[name]
+    return (
+      <picture aria-hidden="true" className={cn('block h-auto w-full', className)}>
+        <source type="image/avif" srcSet={`/images/art/${name}.avif`} />
+        <img
+          src={`/images/art/${name}.webp`}
+          alt=""
+          width={w}
+          height={h}
+          loading={priority ? 'eager' : 'lazy'}
+          decoding="async"
+          draggable={false}
+          className="h-auto w-full select-none"
+        />
+      </picture>
+    )
+  }
   const Component = registry[name]
   return <Component className={cn('h-auto w-full', className)} />
 }
