@@ -13,7 +13,7 @@ export const site = {
   phone: '+00 000 000 0000', // TODO: confirm
   careersAtsUrl: 'https://careers.diplopharma.com', // TODO: real ATS URL
   codeOfConductUrl: '/documents/code-of-conduct.pdf', // TODO: real PDF
-  logoPath: '/favicon.svg',
+  logoPath: '/diplo-logo.svg',
   ogImage: '/images/og-default.jpg', // TODO: add a 1200×630 share image
 } as const
 
