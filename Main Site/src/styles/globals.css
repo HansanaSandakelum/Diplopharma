@@ -1,6 +1,5 @@
 @import 'tailwindcss';
 @import '@fontsource-variable/inter';
-@import '@fontsource-variable/unbounded';
 @import 'lenis/dist/lenis.css';
 @import './theme.css';
 
@@ -19,7 +18,7 @@
   h2,
   h3,
   h4 {
-    @apply font-display font-medium text-ink;
+    @apply font-display font-semibold text-ink;
     text-wrap: balance;
   }
 
@@ -86,6 +85,24 @@
   .prose-dp blockquote {
     @apply border-l-2 border-brand-400 pl-6 font-display text-xl leading-snug text-ink;
   }
+}
+
+/* Google Translate: hide its banner, tooltip and highlight — our LanguageSwitcher replaces them */
+.skiptranslate iframe,
+.goog-te-banner-frame,
+#goog-gt-tt,
+.goog-te-balloon-frame,
+.VIpgJd-ZVi9od-ORHb-OEVmcd,
+.VIpgJd-ZVi9od-aZ2wEe-wOHMyf {
+  display: none !important;
+}
+body {
+  top: 0 !important;
+}
+font.VIpgJd-yAWNEb-VIpgJd-fmcmS-sn54Q,
+.goog-text-highlight {
+  background: none !important;
+  box-shadow: none !important;
 }
 
 @utility scrollbar-none {

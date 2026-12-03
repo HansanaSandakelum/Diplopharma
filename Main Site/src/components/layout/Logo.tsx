@@ -58,8 +58,9 @@ export function Logo({ className, tone = 'light', onClick }: LogoProps) {
       <LogoMark />
       <span className="flex flex-col leading-none">
         <span
+          translate="no"
           className={cn(
-            'font-display text-[1.0625rem] font-semibold tracking-[-0.02em]',
+            'notranslate font-display text-[1.0625rem] font-semibold tracking-[-0.02em]',
             tone === 'dark' ? 'text-white' : 'text-ink',
           )}
         >

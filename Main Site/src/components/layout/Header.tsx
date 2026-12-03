@@ -7,6 +7,7 @@ import { mainNav } from '@/data/site'
 import { useScrollDirection } from '@/hooks/useScrollDirection'
 import { cn } from '@/lib/cn'
 import { EASE_IN_OUT } from '@/lib/motion'
+import { LanguageSwitcher } from './LanguageSwitcher'
 import { Logo } from './Logo'
 import { MobileMenu } from './MobileMenu'
 
@@ -28,19 +29,20 @@ export function Header() {
     >
       <div
         className={cn(
-          'mx-auto w-full max-w-[1280px] px-3 transition-[padding] duration-500 ease-out-quint md:px-6',
+          'mx-auto w-full max-w-site px-3 transition-[padding] duration-500 ease-out-quint md:px-6',
           scrolled ? 'pt-3' : 'pt-4 md:pt-6',
         )}
       >
         <div
           className={cn(
-            'flex items-center justify-between gap-4 rounded-full border transition-[background-color,border-color,box-shadow,padding] duration-500 ease-out-quint',
+            // On desktop a 3-column grid keeps the nav exactly centred, whatever sits on either side.
+            'flex items-center justify-between gap-4 rounded-full border transition-[background-color,border-color,box-shadow,padding] duration-500 ease-out-quint lg:grid lg:grid-cols-[1fr_auto_1fr]',
             scrolled
               ? 'glass py-1.5 pr-1.5 pl-4 shadow-glass'
               : 'border-transparent py-1.5 pr-1.5 pl-3 md:pl-4',
           )}
         >
-          <Logo />
+          <Logo className="justify-self-start" />
 
           <nav aria-label="Main" className="hidden lg:block">
             <ul
@@ -69,7 +71,8 @@ export function Header() {
             </ul>
           </nav>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1 justify-self-end">
+            <LanguageSwitcher />
             <Button
               to="/partner"
               arrow

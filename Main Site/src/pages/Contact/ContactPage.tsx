@@ -61,7 +61,7 @@ export default function ContactPage() {
 
       {/* Pharmacovigilance — must stand out */}
       <section id="safety" className="scroll-mt-28 bg-canvas pb-4">
-        <div className="mx-auto max-w-[1280px] px-6 md:px-10">
+        <div className="mx-auto max-w-site px-gutter md:px-gutter-md">
           <Reveal>
             <div className="grid gap-8 rounded-[var(--radius-card)] bg-ink p-8 text-white md:grid-cols-[auto_1fr] md:p-12">
               <span className="inline-flex size-14 items-center justify-center rounded-2xl bg-aqua-500/15 text-aqua-300">

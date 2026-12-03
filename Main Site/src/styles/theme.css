@@ -33,9 +33,16 @@
   --color-night: #0b1826;
   --color-night-2: #12243a;
 
-  /* Fonts */
-  --font-display: 'Unbounded Variable', 'Unbounded', ui-sans-serif, system-ui, sans-serif;
-  --font-sans: 'Inter Variable', 'Inter', ui-sans-serif, system-ui, sans-serif;
+  /* Fonts — Apple system stack: real SF Pro on Mac/iPhone/iPad, Inter elsewhere */
+  --font-display: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter Variable', 'Inter',
+    'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter Variable', 'Inter',
+    'Helvetica Neue', Helvetica, Arial, sans-serif;
+
+  /* Page width + side space — change these to widen/narrow the whole site */
+  --container-site: 1660px; /* max content width → max-w-site (was 1280px) */
+  --spacing-gutter: 1rem; /* side padding on mobile → px-gutter (was 1.5rem) */
+  --spacing-gutter-md: 2rem; /* side padding on tablet/desktop → md:px-gutter-md (was 2.5rem) */
 
   /* Fluid type scale */
   --text-mega: clamp(3rem, 11vw, 10rem);

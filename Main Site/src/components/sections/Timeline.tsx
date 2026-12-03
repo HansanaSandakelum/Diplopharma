@@ -37,7 +37,7 @@ function SwipeTimeline() {
     <section className="bg-surface py-24 md:py-32">
       <Container>{header}</Container>
       <ul
-        className="scrollbar-none mt-12 flex snap-x gap-5 overflow-x-auto px-6 pb-4 md:px-10"
+        className="scrollbar-none mt-12 flex snap-x gap-5 overflow-x-auto px-gutter pb-4 md:px-gutter-md"
         data-lenis-prevent-horizontal
       >
         {milestones.map((m, i) => (

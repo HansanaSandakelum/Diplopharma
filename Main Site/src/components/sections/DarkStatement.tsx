@@ -29,7 +29,7 @@ export function DarkStatement({ lines, variant = 'ecg', as = 'h2' }: DarkStateme
       <Tag
         aria-label={lines.join(' ')}
         className={cn(
-          'mx-auto max-w-[1280px] px-6 text-center font-display font-medium text-brand-200 md:px-10',
+          'mx-auto max-w-site px-gutter text-center font-display font-medium text-brand-200 md:px-gutter-md',
           'text-[clamp(2.25rem,9.5vw,9rem)] leading-[1] tracking-[-0.04em]',
         )}
         initial="hidden"

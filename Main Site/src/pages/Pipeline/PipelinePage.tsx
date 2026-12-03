@@ -22,7 +22,7 @@ export default function PipelinePage() {
         body="Our portfolio spans early discovery to regulatory review. Filter by therapeutic area or phase, or search for a program code."
         art="dna"
       >
-        <div className="mx-auto mt-16 max-w-[1280px] px-6 md:px-10">
+        <div className="mx-auto mt-16 max-w-site px-gutter md:px-gutter-md">
           <dl className="grid grid-cols-2 gap-6 border-t border-line pt-8 sm:grid-cols-3 lg:grid-cols-5">
             {pipelineStats.map((stat) => (
               <div key={stat.label} className="flex flex-col-reverse gap-1">
