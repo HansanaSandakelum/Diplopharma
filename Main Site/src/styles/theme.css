@@ -48,7 +48,7 @@
   --text-mega: clamp(3rem, 11vw, 10rem);
   --text-mega--line-height: 0.95;
   --text-mega--letter-spacing: -0.04em;
-  --text-h1: clamp(2.25rem, 5vw, 4.5rem);
+  --text-h1: clamp(2.5rem, 6vw, 5.5rem);
   --text-h1--line-height: 1.04;
   --text-h1--letter-spacing: -0.02em;
   --text-h2: clamp(1.875rem, 3.6vw, 3.25rem);
