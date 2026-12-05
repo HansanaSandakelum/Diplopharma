@@ -38,7 +38,7 @@ export function CookieBanner() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 16 }}
             transition={{ duration: 0.6, ease: EASE_OUT, delay: 0.6 }}
-            className="glass fixed inset-x-3 bottom-3 z-[70] rounded-2xl p-5 shadow-glass sm:inset-x-auto sm:right-4 sm:bottom-4 sm:max-w-md"
+            className="glass fixed inset-x-3 bottom-3 z-70 rounded-2xl p-5 shadow-glass sm:inset-x-auto sm:right-4 sm:bottom-4 sm:max-w-md"
           >
             <div className="flex items-start gap-3">
               <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-xl bg-brand-100 text-brand-600">
@@ -100,7 +100,7 @@ export function CookieBanner() {
               type="checkbox"
               checked={analytics}
               onChange={(e) => setAnalytics(e.target.checked)}
-              className="mt-1 size-5 shrink-0 accent-[var(--color-brand-600)]"
+              className="mt-1 size-5 shrink-0 accent-brand-600"
             />
           </label>
         </div>
