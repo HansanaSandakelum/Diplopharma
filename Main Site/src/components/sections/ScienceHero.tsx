@@ -21,11 +21,11 @@ export function ScienceHero() {
 
   return (
     <section ref={ref} aria-label="Science" className="bg-canvas pt-24 pb-6 md:pt-28">
-      <Container className="max-w-[1440px] px-3 md:px-6">
-        <div className="relative isolate flex h-[min(82svh,820px)] min-h-[460px] items-center justify-center overflow-hidden rounded-[28px] bg-night md:rounded-[36px]">
+      <Container className="max-w-360 px-3 md:px-6">
+        <div className="relative isolate flex h-[min(82svh,820px)] min-h-115 items-center justify-center overflow-hidden rounded-[28px] bg-night md:rounded-[36px]">
           {/* image layer */}
           <motion.div
-            className="absolute inset-x-0 -top-[10%] -bottom-[10%] -z-20"
+            className="absolute inset-x-0 top-[-10%] bottom-[-10%] -z-20"
             style={reduced ? undefined : { y }}
             initial={{ scale: 1.08, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
@@ -52,7 +52,7 @@ export function ScienceHero() {
           />
           <div
             aria-hidden="true"
-            className="absolute inset-0 -z-10 bg-gradient-to-t from-night/70 via-transparent to-brand-900/20"
+            className="absolute inset-0 -z-10 bg-linear-to-t from-night/70 via-transparent to-brand-900/20"
           />
 
           <motion.div style={reduced ? undefined : { y: wordY }} className="px-4 text-center">

@@ -137,16 +137,16 @@ export function StoriesCarousel({
                 <button
                   type="button"
                   onClick={() => setActive(story)}
-                  className="group relative block w-full overflow-hidden rounded-[var(--radius-card)] text-left"
+                  className="group relative block w-full overflow-hidden rounded-card text-left"
                   aria-label={`Watch ${story.title}: ${story.caption}, ${story.duration}`}
                 >
                   <Media
                     image={story.image}
                     showHint={false}
-                    className="aspect-[3/4] w-full transition-transform duration-700 ease-out-quint group-hover:scale-[1.04]"
+                    className="aspect-3/4 w-full transition-transform duration-700 ease-out-quint group-hover:scale-[1.04]"
                   />
                   <div
-                    className="absolute inset-0 bg-gradient-to-t from-ink/75 via-ink/10 to-transparent"
+                    className="absolute inset-0 bg-linear-to-t from-ink/75 via-ink/10 to-transparent"
                     aria-hidden="true"
                   />
                   <span

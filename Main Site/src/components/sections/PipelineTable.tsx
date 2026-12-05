@@ -26,7 +26,7 @@ function PhaseBar({ phase }: { phase: Phase }) {
           <span key={p.id} className="bg-brand-100" />
         ))}
         <motion.span
-          className="absolute inset-y-0 left-0 origin-left rounded-full bg-gradient-to-r from-brand-400 to-brand-600"
+          className="absolute inset-y-0 left-0 origin-left rounded-full bg-linear-to-r from-brand-400 to-brand-600"
           style={{ width: `${((idx + 1) / phases.length) * 100}%` }}
           initial={{ scaleX: 0 }}
           whileInView={{ scaleX: 1 }}
@@ -149,7 +149,7 @@ export function PipelineTable({ programs = pipeline, filters = true }: PipelineT
   return (
     <div>
       {filters && (
-        <div className="grid gap-4 rounded-[var(--radius-card)] border border-line bg-white p-4 shadow-card md:grid-cols-[1fr_1fr_1.2fr_auto] md:items-end md:p-5">
+        <div className="grid gap-4 rounded-card border border-line bg-white p-4 shadow-card md:grid-cols-[1fr_1fr_1.2fr_auto] md:items-end md:p-5">
           <div className="flex flex-col gap-2">
             <label htmlFor={`${id}-area`} className="text-sm font-medium text-ink">
               Therapeutic area
@@ -224,7 +224,7 @@ export function PipelineTable({ programs = pipeline, filters = true }: PipelineT
         Showing {visible.length} of {programs.length} programs
       </p>
 
-      <div className="mt-4 overflow-hidden rounded-[var(--radius-card)] border border-line bg-white md:bg-surface">
+      <div className="mt-4 overflow-hidden rounded-card border border-line bg-white md:bg-surface">
         <div
           className={cn(
             'hidden gap-6 border-b border-line bg-canvas px-4 py-3 text-xs font-medium text-muted md:grid',

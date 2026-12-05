@@ -4,19 +4,32 @@ import type { IconName } from '@/lib/icons'
 // Copy for the Home page. TODO: confirm all copy and claims with Diplopharma.
 
 export const homeHero = {
+  eyebrow: 'Science-led pharmaceuticals', // TODO: confirm eyebrow copy
   title: 'Advancing medicine.\nImproving lives.',
   body: 'We turn rigorous science into medicines that help people live longer, healthier lives, in partnership with the clinicians and communities we serve.',
   primary: { label: 'Explore our science', to: '/science' },
   secondary: { label: 'Discover our pipeline', to: '/pipeline' },
-  image: {
-    src: '/images/hero-lab.webp',
-    avif: '/images/hero-lab.avif',
-    width: 1200,
-    height: 1500,
-    alt: 'Scientist looking through a microscope in a bright laboratory',
-    hint: 'Hero photo — scientist in a bright lab',
-    art: 'molecule',
-  } satisfies ImageRef,
+  // Background slideshow, shown in this order.
+  images: [
+    {
+      src: '/images/hero-lab.webp',
+      avif: '/images/hero-lab.avif',
+      width: 1200,
+      height: 1500,
+      alt: 'Scientist looking through a microscope in a bright laboratory',
+      hint: 'Hero photo — scientist in a bright lab',
+      art: 'molecule',
+    },
+    {
+      src: '/images/hero-2.webp',
+      avif: '/images/hero-2.avif',
+      width: 2880,
+      height: 1504,
+      alt: '', // TODO: describe what hero-2 shows
+      hint: 'Hero photo 2',
+      art: 'molecule',
+    },
+  ] satisfies ImageRef[],
 }
 
 export const whoWeAre = {
