@@ -58,7 +58,7 @@ export function Logo({ className, onClick }: LogoProps) {
       <img
         src="/diplo-logo.svg"
         alt="Diplopharma"
-        className="h-11 w-auto max-w-[180px] object-contain"
+        className="h-11 w-auto max-w-45 object-contain"
       />
     </Link>
   )
