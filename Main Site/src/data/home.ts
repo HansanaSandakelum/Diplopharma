@@ -29,6 +29,24 @@ export const homeHero = {
       hint: 'Hero photo 2',
       art: 'molecule',
     },
+    {
+      src: '/images/hero-3.webp',
+      avif: '/images/hero-3.avif',
+      width: 1280,
+      height: 1033,
+      alt: 'Modern facility building with a green metal facade, tree-lined lawn and gated entrance',
+      hint: 'Hero photo 3',
+      art: 'molecule',
+    },
+    {
+      src: '/images/hero-4.webp',
+      avif: '/images/hero-4.avif',
+      width: 1600,
+      height: 891,
+      alt: 'Facility entrance with a perforated metal screen, green cladding and a young tree under a blue sky',
+      hint: 'Hero photo 4',
+      art: 'molecule',
+    },
   ] satisfies ImageRef[],
 }
 

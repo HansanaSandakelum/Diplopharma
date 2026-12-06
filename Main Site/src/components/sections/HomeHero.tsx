@@ -2,14 +2,12 @@ import { AnimatePresence, motion } from 'motion/react'
 import { useEffect, useState } from 'react'
 import { GlassArt } from '@/components/art/GlassArt'
 import { Container } from '@/components/layout/Container'
-import { CountUp } from '@/components/motion/CountUp'
 import { Float } from '@/components/motion/Float'
 import { Parallax } from '@/components/motion/Parallax'
 import { SplitHeading } from '@/components/motion/SplitHeading'
 import { Button } from '@/components/ui/Button'
 import { Media } from '@/components/ui/Media'
 import { homeHero } from '@/data/home'
-import { heroStats } from '@/data/stats'
 import { EASE_OUT } from '@/lib/motion'
 
 /* Both versions are on the page. CSS shows only one:
@@ -25,6 +23,16 @@ export function HomeHero() {
 
 /* ---------- MOBILE: the old design, exactly as before ---------- */
 function MobileHero() {
+  const [current, setCurrent] = useState(0)
+
+  /* Next photo every 5 seconds; the timer restarts when a dot is tapped */
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setCurrent((i) => (i + 1) % homeHero.images.length)
+    }, 5000)
+    return () => clearInterval(timer)
+  }, [current])
+
   return (
     <section className="relative overflow-hidden bg-canvas pt-32 pb-20 md:pt-40 lg:hidden">
       {/* faint glass molecule floating behind the copy */}
@@ -65,22 +73,6 @@ function MobileHero() {
               {homeHero.secondary.label}
             </Button>
           </motion.div>
-
-          <motion.dl
-            className="mt-14 grid max-w-lg grid-cols-3 divide-x divide-line border-t border-line pt-6"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.8, delay: 0.75 }}
-          >
-            {heroStats.map((stat) => (
-              <div key={stat.label} className="flex flex-col-reverse gap-1 px-4 first:pl-0">
-                <dt className="text-sm text-muted">{stat.label}</dt>
-                <dd className="font-display text-2xl font-medium text-ink sm:text-3xl">
-                  <CountUp value={stat.value} suffix={stat.suffix} />
-                </dd>
-              </div>
-            ))}
-          </motion.dl>
         </div>
 
         <div className="relative">
@@ -95,12 +87,46 @@ function MobileHero() {
             transition={{ duration: 1.4, ease: EASE_OUT }}
           >
             <Parallax offset={30} className="overflow-hidden rounded-[28px] shadow-card">
-              <Media
-                image={homeHero.images[0]}
-                className="aspect-4/5 w-full sm:aspect-square"
-              />
+              {/* Slideshow: the photos stack on top of each other and crossfade */}
+              <div className="relative aspect-4/5 w-full sm:aspect-square">
+                <AnimatePresence initial={false}>
+                  <motion.div
+                    key={current}
+                    className="absolute inset-0"
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: 1.2, ease: EASE_OUT }}
+                  >
+                    <Media
+                      image={homeHero.images[current]}
+                      priority={current === 0}
+                      sizes="100vw"
+                      className="h-full w-full"
+                    />
+                  </motion.div>
+                </AnimatePresence>
+              </div>
             </Parallax>
           </motion.div>
+
+          {/* Slide dots: tap to switch photos */}
+          <div className="relative mt-6 flex justify-center gap-1">
+            {homeHero.images.map((_, i) => (
+              <button
+                key={i}
+                type="button"
+                onClick={() => setCurrent(i)}
+                aria-label={`Show image ${i + 1}`}
+                aria-current={i === current}
+                className="group p-1.5"
+              >
+                <span
+                  className={`block h-2 rounded-full transition-all duration-500 ${i === current ? 'w-8 bg-brand-700' : 'w-2 bg-brand-700/25 group-hover:bg-brand-700/50'}`}
+                />
+              </button>
+            ))}
+          </div>
         </div>
       </Container>
     </section>
