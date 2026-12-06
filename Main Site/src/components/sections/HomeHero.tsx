@@ -168,28 +168,28 @@ function DesktopHero() {
         </AnimatePresence>
       </div>
 
-      {/* Blue overlay: dark on the left (for the text), clear on the right */}
+      {/* Light overlay: near-white on the left (for the text), fading to a 35% blue tint on the right */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 -z-10 bg-linear-to-r from-brand-900/95 via-brand-700/70 to-brand-500/10"
+        className="absolute inset-0 -z-10 bg-linear-to-r from-white/95 via-brand-100/80 to-brand-500/35"
       />
 
       <Container className="relative w-full">
         <div className="max-w-2xl">
           <motion.p
-            className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/10 px-4 py-1.5 text-eyebrow font-medium tracking-wide text-white uppercase backdrop-blur"
+            className="mb-6 inline-flex items-center gap-2 rounded-full border border-brand-700/20 bg-white/60 px-4 py-1.5 text-eyebrow font-medium tracking-wide text-brand-700 uppercase backdrop-blur"
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, ease: EASE_OUT }}
           >
-            <span className="size-1.5 rounded-full bg-aqua-300" />
+            <span className="size-1.5 rounded-full bg-brand-500" />
             {homeHero.eyebrow}
           </motion.p>
 
-          <SplitHeading as="h1" text={homeHero.title} immediate delay={0.15} className="text-white" />
+          <SplitHeading as="h1" text={homeHero.title} immediate delay={0.15} className="font-bold" />
 
           <motion.p
-            className="mt-7 max-w-lg text-lg text-white/85"
+            className="mt-7 max-w-lg text-lg text-ink-soft"
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, ease: EASE_OUT, delay: 0.45 }}
@@ -203,14 +203,10 @@ function DesktopHero() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, ease: EASE_OUT, delay: 0.55 }}
           >
-            <Button to={homeHero.primary.to} variant="light" arrow>
+            <Button to={homeHero.primary.to} arrow>
               {homeHero.primary.label}
             </Button>
-            <Button
-              to={homeHero.secondary.to}
-              variant="ghost"
-              className="border border-white/40 text-white hover:bg-white/10"
-            >
+            <Button to={homeHero.secondary.to} variant="secondary">
               {homeHero.secondary.label}
             </Button>
           </motion.div>
@@ -225,7 +221,7 @@ function DesktopHero() {
             type="button"
             onClick={() => setCurrent(i)}
             aria-label={`Show image ${i + 1}`}
-            className={`h-2 rounded-full transition-all duration-500 ${i === current ? 'w-8 bg-white' : 'w-2 bg-white/50 hover:bg-white/80'}`}
+            className={`h-2 rounded-full transition-all duration-500 ${i === current ? 'w-8 bg-brand-700' : 'w-2 bg-brand-700/30 hover:bg-brand-700/60'}`}
           />
         ))}
       </div>
