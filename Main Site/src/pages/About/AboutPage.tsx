@@ -1,11 +1,11 @@
 import { BadgeCheck, Mail, MapPin, Phone } from 'lucide-react'
 import { useState } from 'react'
-import { PageHero } from '@/components/layout/PageHero'
 import { Section, SectionHeader } from '@/components/layout/Section'
 import { Seo } from '@/components/layout/Seo'
 import { Marquee } from '@/components/motion/Marquee'
 import { Reveal } from '@/components/motion/Reveal'
 import { Stagger, StaggerItem } from '@/components/motion/Stagger'
+import { AboutHero } from '@/components/sections/AboutHero'
 import { CtaPanel } from '@/components/sections/CtaPanel'
 import { Timeline } from '@/components/sections/Timeline'
 import { Badge } from '@/components/ui/Badge'
@@ -23,12 +23,7 @@ export default function AboutPage() {
   return (
     <>
       <Seo title="About Us" description={aboutHero.body} path="/about" />
-      <PageHero
-        eyebrow={aboutHero.eyebrow}
-        title={aboutHero.title}
-        body={aboutHero.body}
-        art="sphere"
-      />
+      <AboutHero />
 
       <Timeline />
 

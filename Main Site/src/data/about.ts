@@ -6,6 +6,14 @@ export const aboutHero = {
   eyebrow: 'About Us',
   title: 'A company built on careful science and lasting trust.',
   body: 'Diplopharma was founded on a simple belief: that patients deserve medicines developed with rigor, made with care and delivered with integrity.',
+  image: {
+    src: '/images/about-hero.webp',
+    width: 1600,
+    height: 900,
+    alt: 'Exterior of the Diplopharma facility surrounded by trees',
+    hint: 'About hero — company building',
+    art: 'sphere',
+  },
 }
 
 export const milestones: Milestone[] = [

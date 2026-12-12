@@ -1,11 +1,10 @@
-import { GlassArt } from '@/components/art/GlassArt'
 import { Section } from '@/components/layout/Section'
-import { Float } from '@/components/motion/Float'
 import { Reveal } from '@/components/motion/Reveal'
 import { SplitHeading } from '@/components/motion/SplitHeading'
 import { Button } from '@/components/ui/Button'
 import { Eyebrow } from '@/components/ui/Eyebrow'
 import { IconChip } from '@/components/ui/IconChip'
+import { Media } from '@/components/ui/Media'
 import { whoWeAre } from '@/data/home'
 
 export function WhoWeAre() {
@@ -13,11 +12,11 @@ export function WhoWeAre() {
     <Section variant="surface">
       <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
         <Reveal className="lg:col-span-5">
-          <div className="relative flex aspect-square items-center justify-center overflow-hidden rounded-[28px] border border-line bg-[radial-gradient(circle_at_30%_20%,white,var(--color-tint)_60%)]">
-            <Float className="w-[78%]" duration={7.5}>
-              <GlassArt name="petri" />
-            </Float>
-          </div>
+          <Media
+            image={whoWeAre.image}
+            sizes="(min-width: 1024px) 40vw, 100vw"
+            className="aspect-4/5 rounded-[28px] border border-line"
+          />
         </Reveal>
         <div className="lg:col-span-7">
           <Reveal y={12}>

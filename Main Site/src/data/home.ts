@@ -56,6 +56,15 @@ export const whoWeAre = {
   body: 'Diplopharma brings together scientists, clinicians and manufacturing experts with one shared purpose: to translate what we learn about disease into medicines people can rely on. We work carefully, publish openly and measure success by what changes for patients.',
   cta: { label: 'About the company', to: '/about' },
   caption: 'Advancing global health',
+  image: {
+    src: '/images/about-lab.webp',
+    avif: '/images/about-lab.avif',
+    width: 1200,
+    height: 1500,
+    alt: 'Glass ampoules moving through an automated pharmaceutical filling line',
+    hint: 'Who we are — manufacturing line',
+    art: 'petri',
+  },
 }
 
 export const values: { icon: IconName; title: string; body: string }[] = [
