@@ -18,6 +18,10 @@ interface PageHeroProps {
   /** Replaces the floating art on the right (e.g. a photo) */
   aside?: ReactNode
   className?: string
+  /** Extra classes for the H1 (e.g. a smaller size) */
+  titleClassName?: string
+  /** Extra classes for the intro text (e.g. a smaller size) */
+  bodyClassName?: string
   children?: ReactNode
 }
 
@@ -30,6 +34,8 @@ export function PageHero({
   art,
   aside,
   className,
+  titleClassName,
+  bodyClassName,
   children,
 }: PageHeroProps) {
   return (
@@ -49,10 +55,10 @@ export function PageHero({
           >
             <Eyebrow className="mb-6">{eyebrow}</Eyebrow>
           </motion.div>
-          <SplitHeading as="h1" text={title} immediate delay={0.1} />
+          <SplitHeading as="h1" text={title} immediate delay={0.1} className={titleClassName} />
           {body && (
             <motion.div
-              className="mt-7 max-w-2xl text-lg text-ink-soft"
+              className={cn('mt-7 max-w-2xl text-lg text-ink-soft', bodyClassName)}
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, ease: EASE_OUT, delay: 0.35 }}

@@ -130,9 +130,21 @@ export interface Job {
 
 export interface Leader {
   name: string
+  /** Board of Directors, Board Advisor & Consultants, or Key Management Team */
+  group: 'board' | 'advisors' | 'management'
   role: string
   bio: string[]
   image: ImageRef
+  /** Opening statement, shown as a highlighted quote at the top of the full message */
+  quote?: string
+  /** Company line under the sign-off at the end of the full message */
+  company?: string
+  /** Short experience / focus line shown at the top of a profile */
+  tagline?: string
+  /** Board and company positions, listed beside the photo in the profile */
+  positions?: { company: string; detail: string }[]
+  expertise?: string[]
+  education?: string
 }
 
 export interface Office {

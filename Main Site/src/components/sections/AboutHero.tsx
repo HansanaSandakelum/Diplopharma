@@ -1,14 +1,35 @@
 import { motion } from 'motion/react'
 import { Container } from '@/components/layout/Container'
+import { PageHero } from '@/components/layout/PageHero'
 import { SplitHeading } from '@/components/motion/SplitHeading'
 import { Media } from '@/components/ui/Media'
 import { aboutHero } from '@/data/about'
 import { EASE_OUT } from '@/lib/motion'
 
-/* About page hero: full-width background photo, same style as the home DesktopHero. */
+/* About page hero, two versions (same split as HomeHero):
+   the original PageHero with the floating sphere on phones and tablets (lg:hidden),
+   the full-width background photo on big screens (hidden lg:flex). */
 export function AboutHero() {
   return (
-    <section className="relative isolate flex min-h-[75vh] items-center overflow-hidden bg-night pt-36 pb-20 md:pt-44 md:pb-28 lg:min-h-[85vh]">
+    <>
+      <PageHero
+        eyebrow={aboutHero.eyebrow}
+        title={aboutHero.title}
+        body={aboutHero.body}
+        art="sphere"
+        className="lg:hidden"
+        titleClassName="text-h2"
+        bodyClassName="text-base"
+      />
+      <DesktopAboutHero />
+    </>
+  )
+}
+
+/* Desktop: full-width background photo, same style as the home DesktopHero. */
+function DesktopAboutHero() {
+  return (
+    <section className="relative isolate hidden items-center overflow-hidden bg-night pt-36 pb-2 md:pt-44 md:pb-28 lg:flex">
       {/* Full-width background photo */}
       <motion.div
         aria-hidden="true"
@@ -17,20 +38,33 @@ export function AboutHero() {
         animate={{ opacity: 1, scale: 1 }}
         transition={{ duration: 1.4, ease: EASE_OUT }}
       >
-        <Media
-          image={aboutHero.image}
-          priority
-          sizes="100vw"
-          showHint={false}
+        {/* Slow continuous zoom (Ken Burns); MotionConfig turns it off for reduced motion */}
+        <motion.div
           className="h-full w-full"
-        />
+          animate={{ scale: [1, 1.15] }}
+          transition={{
+            duration: 15,
+            ease: 'easeInOut',
+            repeat: Infinity,
+            repeatType: 'reverse',
+            delay: 1.4,
+          }}
+        >
+          <Media
+            image={aboutHero.image}
+            priority
+            sizes="100vw"
+            showHint={false}
+            className="h-full w-full"
+          />
+        </motion.div>
       </motion.div>
 
       {/* Overlay: mostly white on phones (text sits over the whole photo),
-          on big screens near-white on the left fading to a blue tint on the right */}
+          on big screens a white fade behind the text on the left only, photo clear on the right */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 -z-10 bg-linear-to-r from-white/95 via-white/85 to-brand-100/70 lg:via-brand-100/80 lg:to-brand-500/35"
+        className="absolute inset-0 -z-10 bg-linear-to-r from-white/95 via-white/85 to-white/60 lg:via-white/70 lg:via-40% lg:to-transparent lg:to-65%"
       />
 
       <Container className="relative w-full">
@@ -45,7 +79,7 @@ export function AboutHero() {
             {aboutHero.eyebrow}
           </motion.p>
 
-          <SplitHeading as="h1" text={aboutHero.title} immediate delay={0.15} className="font-bold" />
+          <SplitHeading as="h1" text={aboutHero.title} immediate delay={0.15} className="font-bold lg:text-h2" />
 
           <motion.p
             className="mt-7 max-w-lg text-lg text-ink-soft"

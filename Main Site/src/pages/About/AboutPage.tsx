@@ -1,4 +1,5 @@
 import { BadgeCheck, Mail, MapPin, Phone } from 'lucide-react'
+import { motion } from 'motion/react'
 import { useState } from 'react'
 import { Section, SectionHeader } from '@/components/layout/Section'
 import { Seo } from '@/components/layout/Seo'
@@ -12,10 +13,17 @@ import { Badge } from '@/components/ui/Badge'
 import { Dialog } from '@/components/ui/Dialog'
 import { IconChip } from '@/components/ui/IconChip'
 import { Media } from '@/components/ui/Media'
-import { aboutHero, aboutValues, certifications, missionVision } from '@/data/about'
+import { aboutHero, aboutValues, certifications, diploValues, missionVision } from '@/data/about'
 import { leadership } from '@/data/leadership'
+import { cn } from '@/lib/cn'
 import { offices } from '@/data/site'
 import type { Leader } from '@/types/content'
+
+const leaderGroups = [
+  { id: 'board', label: 'Board of Directors' },
+  { id: 'advisors', label: 'Board Advisor & Consultants' },
+  { id: 'management', label: 'Key Management Team' },
+] as const
 
 export default function AboutPage() {
   const [leader, setLeader] = useState<Leader | null>(null)
@@ -35,12 +43,15 @@ export default function AboutPage() {
               key={item.label}
               className="rounded-[var(--radius-card)] bg-white p-8 shadow-card md:p-12"
             >
-              <h2 className="font-sans text-eyebrow font-medium tracking-wide text-muted">
+              {/* Pill label, same style as the About hero eyebrow */}
+              <h2 className="inline-flex items-center gap-2 rounded-full border border-brand-700/20 bg-white/60 px-4 py-1.5 font-sans text-eyebrow font-medium tracking-wide text-brand-700 uppercase">
+                <span aria-hidden="true" className="size-1.5 rounded-full bg-brand-500" />
                 {item.label}
               </h2>
               <p className="mt-6 font-display text-[clamp(1.375rem,2.4vw,2rem)] leading-snug font-medium tracking-[-0.02em] text-ink">
                 {item.text}
               </p>
+              {item.body && <p className="mt-4 text-base text-ink-soft">{item.body}</p>}
             </StaggerItem>
           ))}
         </Stagger>
@@ -64,53 +75,151 @@ export default function AboutPage() {
         </Stagger>
       </Section>
 
-      {/* Leadership */}
-      <Section variant="surface" id="leadership">
-        <SectionHeader eyebrow="Leadership" title="The team guiding Diplopharma." />
-        <Stagger as="ul" className="mt-14 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
-          {leadership.map((person) => (
-            <StaggerItem as="li" key={person.role}>
-              <button
-                type="button"
-                onClick={() => setLeader(person)}
-                className="group block w-full text-left"
+      {/* D·I·P·L·O values, one row per letter of the name, in their own section */}
+      <Section variant="tint" className="py-14 md:py-20">
+        <h2 className="text-eyebrow font-medium tracking-wide text-brand-700 uppercase">
+          D·I·P·L·O
+        </h2>
+        <Stagger as="ul" className="mt-5 flex flex-col gap-1.5">
+          {diploValues.map((value, i) => (
+            <StaggerItem as="li" key={value.title}>
+              {/* Press effect: the row dips on click/tap and the letter bounces */}
+              <motion.div
+                className="flex cursor-pointer overflow-hidden rounded-xl border border-line bg-white transition-shadow select-none hover:shadow-card"
+                whileTap="pressed"
+                variants={{ pressed: { scale: 0.98 } }}
+                transition={{ type: 'spring', stiffness: 500, damping: 25 }}
               >
-                <span className="block overflow-hidden rounded-[var(--radius-card)]">
-                  <Media
-                    image={person.image}
-                    showHint={false}
-                    className="aspect-[4/5] w-full transition-transform duration-700 ease-out-quint group-hover:scale-[1.04]"
-                  />
+                {/* Letter block: dark and mid blue alternate, like the D·I·P·L·O sheet */}
+                <span
+                  aria-hidden="true"
+                  className={cn(
+                    'flex w-16 shrink-0 items-center justify-center text-white md:w-24',
+                    i % 2 === 0 ? 'bg-brand-900' : 'bg-brand-700',
+                  )}
+                >
+                  <motion.span
+                    className="font-display text-3xl font-bold md:text-4xl"
+                    variants={{ pressed: { scale: 1.25 } }}
+                    transition={{ type: 'spring', stiffness: 600, damping: 12 }}
+                  >
+                    {value.letter}
+                  </motion.span>
                 </span>
-                <span className="mt-5 block font-display text-lg font-medium text-ink">
-                  {person.name}
-                </span>
-                <span className="mt-1 block text-ink-soft">{person.role}</span>
-                <span className="mt-3 inline-block text-sm font-medium text-brand-700 group-hover:underline">
-                  Read bio
-                </span>
-              </button>
+                <div className="px-5 py-5 md:px-8 md:py-6">
+                  <h3 className="text-lg font-bold text-brand-700 md:text-xl">{value.title}</h3>
+                  <p className="mt-1.5 text-ink-soft">{value.body}</p>
+                </div>
+              </motion.div>
             </StaggerItem>
           ))}
         </Stagger>
+      </Section>
+
+      {/* Leadership */}
+      <Section variant="surface" id="leadership">
+        <SectionHeader eyebrow="Leadership" title="The team guiding Diplopharma." />
+        {/* One grid per group, in the order of the profiles document */}
+        {leaderGroups.map((group) => (
+          <div key={group.id} className="mt-14">
+            <h3 className="text-eyebrow font-medium tracking-wide text-brand-700 uppercase">
+              {group.label}
+            </h3>
+            <Stagger
+              as="ul"
+              className="mt-6 grid grid-cols-2 gap-x-4 gap-y-8 sm:gap-x-6 sm:gap-y-10 lg:grid-cols-4"
+            >
+              {leadership
+                .filter((person) => person.group === group.id)
+                .map((person) => (
+                  <StaggerItem as="li" key={person.name}>
+                    <button
+                      type="button"
+                      onClick={() => setLeader(person)}
+                      className="group block w-full text-left"
+                    >
+                      <span className="block overflow-hidden rounded-[var(--radius-card)]">
+                        <Media
+                          image={person.image}
+                          showHint={false}
+                          className="aspect-[4/5] w-full transition-transform duration-700 ease-out-quint group-hover:scale-[1.04]"
+                        />
+                      </span>
+                      <span className="mt-5 block font-display text-lg font-medium text-ink">
+                        {person.name}
+                      </span>
+                      <span className="mt-1 block text-ink-soft">{person.role}</span>
+                      <span className="mt-3 inline-block text-sm font-medium text-brand-700 group-hover:underline">
+                        {person.quote ? 'Read full message' : 'View profile'}
+                      </span>
+                    </button>
+                  </StaggerItem>
+                ))}
+            </Stagger>
+          </div>
+        ))}
         <Dialog
           open={leader !== null}
           onOpenChange={(open) => !open && setLeader(null)}
           title={leader?.name ?? 'Leader'}
           description={leader?.role}
-          size="lg"
+          size={leader?.quote || leader?.tagline ? 'xl' : 'lg'}
         >
           {leader && (
-            <div className="grid gap-6 sm:grid-cols-[180px_1fr]">
-              <Media
-                image={leader.image}
-                showHint={false}
-                className="aspect-[4/5] w-full rounded-xl"
-              />
-              <div className="space-y-4 text-ink-soft">
-                {leader.bio.map((p) => (
-                  <p key={p}>{p}</p>
-                ))}
+            <div className="space-y-6">
+              {/* Opening statement, or the experience line for a profile */}
+              {(leader.quote || leader.tagline) && (
+                <blockquote className="border-l-4 border-brand-500 pl-5 text-lg leading-relaxed text-brand-700 italic">
+                  {leader.quote ?? leader.tagline}
+                </blockquote>
+              )}
+              <div className="grid gap-6 sm:grid-cols-[180px_1fr]">
+                <Media
+                  image={leader.image}
+                  showHint={false}
+                  className="aspect-[4/5] w-32 rounded-xl sm:sticky sm:top-0 sm:w-full sm:self-start"
+                />
+                <div className="space-y-4 text-ink-soft">
+                  {leader.bio.map((p) => (
+                    <p key={p}>{p}</p>
+                  ))}
+                  {/* Sign-off (full message only) */}
+                  {leader.company && (
+                    <p className="pt-2">
+                      <span className="block font-bold text-brand-900">{leader.name}</span>
+                      <span className="block text-sm font-medium text-brand-600">
+                        {leader.role}
+                      </span>
+                      <span className="block text-sm">{leader.company}</span>
+                    </p>
+                  )}
+                  {/* Profile extras: positions, expertise, education */}
+                  {leader.positions && (
+                    <div className="pt-2">
+                      <h3 className="font-bold text-brand-900">Leadership roles</h3>
+                      <ul className="mt-2 space-y-1">
+                        {leader.positions.map((pos) => (
+                          <li key={pos.company}>
+                            <span className="font-medium text-ink">{pos.company}</span>
+                            <span className="text-sm"> — {pos.detail}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+                  {leader.expertise && (
+                    <div className="pt-2">
+                      <h3 className="font-bold text-brand-900">Expertise</h3>
+                      <p className="mt-2">{leader.expertise.join(' · ')}</p>
+                    </div>
+                  )}
+                  {leader.education && (
+                    <div className="pt-2">
+                      <h3 className="font-bold text-brand-900">Education</h3>
+                      <p className="mt-2">{leader.education}</p>
+                    </div>
+                  )}
+                </div>
               </div>
             </div>
           )}
