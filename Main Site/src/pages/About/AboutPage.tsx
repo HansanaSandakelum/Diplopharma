@@ -25,6 +25,26 @@ const leaderGroups = [
   { id: 'management', label: 'Key Management Team' },
 ] as const
 
+/** Certifications ticker, used under the hero and in the Quality section */
+function CertificationMarquee() {
+  return (
+    <Marquee duration={50} repeat={2}>
+      {certifications.map((cert) => (
+        <div
+          key={cert.name}
+          className="flex min-w-60 items-center gap-4 rounded-2xl border border-line bg-white px-6 py-5"
+        >
+          <BadgeCheck aria-hidden="true" strokeWidth={1.25} className="size-9 text-brand-600" />
+          <div>
+            <p className="font-display font-medium text-ink">{cert.name}</p>
+            <p className="text-sm text-muted">{cert.body}</p>
+          </div>
+        </div>
+      ))}
+    </Marquee>
+  )
+}
+
 export default function AboutPage() {
   const [leader, setLeader] = useState<Leader | null>(null)
 
@@ -32,6 +52,13 @@ export default function AboutPage() {
     <>
       <Seo title="About Us" description={aboutHero.body} path="/about" />
       <AboutHero />
+
+      {/* Certifications ticker under the hero */}
+      <Section variant="canvas" className="py-10 md:py-12">
+        <Reveal>
+          <CertificationMarquee />
+        </Reveal>
+      </Section>
 
       <Timeline />
 
@@ -235,24 +262,7 @@ export default function AboutPage() {
         />
         <Reveal className="mt-12">
           {/* TODO: replace with official certification logos */}
-          <Marquee duration={35}>
-            {certifications.map((cert) => (
-              <div
-                key={cert.name}
-                className="flex min-w-60 items-center gap-4 rounded-2xl border border-line bg-white px-6 py-5"
-              >
-                <BadgeCheck
-                  aria-hidden="true"
-                  strokeWidth={1.25}
-                  className="size-9 text-brand-600"
-                />
-                <div>
-                  <p className="font-display font-medium text-ink">{cert.name}</p>
-                  <p className="text-sm text-muted">{cert.body}</p>
-                </div>
-              </div>
-            ))}
-          </Marquee>
+          <CertificationMarquee />
         </Reveal>
       </Section>
 
