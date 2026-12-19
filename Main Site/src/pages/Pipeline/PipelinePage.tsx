@@ -12,14 +12,14 @@ export default function PipelinePage() {
   return (
     <>
       <Seo
-        title="Pipeline"
-        description="Diplopharma's development pipeline across oncology, cardiovascular, immunology, neuroscience, metabolic health and infectious diseases."
+        title="Our Portfolio"
+        description="Diplopharma's portfolio: cosmetic and skin care products available today, and pharmaceutical products being developed for our new facility in Mawanella."
         path="/pipeline"
       />
       <PageHero
-        eyebrow="Pipeline"
-        title={'Progress\nyou can see.'}
-        body="Our portfolio spans early discovery to regulatory review. Filter by therapeutic area or phase, or search for a program code."
+        eyebrow="Portfolio"
+        title={'Our\nportfolio.'}
+        body="Our cosmetic and skin care range is available today. Our pharmaceutical range is being developed for our new facility in Mawanella. Filter by area or stage, or search by product name."
         art="dna"
       >
         <div className="mx-auto mt-16 max-w-site px-gutter md:px-gutter-md">
@@ -47,8 +47,8 @@ export default function PipelinePage() {
       </Section>
 
       <CtaPanel
-        title="Looking to partner on a program?"
-        body="We welcome conversations about licensing, co-development and research collaboration."
+        title="Interested in our products?"
+        body="Talk to us about supply, distribution and export partnerships."
         primary={{ label: 'Partner With Us', to: '/partner' }}
         secondary={{ label: 'Our science', to: '/science' }}
       />

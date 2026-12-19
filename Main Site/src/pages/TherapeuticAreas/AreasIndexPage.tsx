@@ -14,13 +14,13 @@ export default function AreasIndexPage() {
     <>
       <Seo
         title="Therapeutic Areas"
-        description="Diplopharma focuses its research on six therapeutic areas with high unmet need: oncology, cardiovascular, immunology, neuroscience, metabolic health and infectious diseases."
+        description="Diplo Pharma's six focus areas: three skin and cosmetic care areas available now, and three medicine areas in development."
         path="/therapeutic-areas"
       />
       <PageHero
-        eyebrow="Therapeutic Areas"
-        title={'Focused on the health\nchallenges that matter most.'}
-        body="We concentrate our science where unmet need is greatest and where deep biological insight can change what is possible for patients."
+        eyebrow="Our Focus"
+        title={'Care for skin today.\nMedicines for tomorrow.'}
+        body="We began with skin, and skin care is still at the heart of what we do. Our cosmetic range is made today in our certified unit in Mawanella. Our pharmaceutical range is the next chapter, now being developed at our new facility."
         art="molecule"
       />
       <Section variant="surface">

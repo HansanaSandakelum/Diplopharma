@@ -140,10 +140,10 @@ export const focusAreas = {
 }
 
 export const pipelineTeaser = {
-  eyebrow: 'Our Pipeline',
-  title: 'Progress you can see.',
-  body: 'A balanced portfolio of programs, from early discovery to regulatory review.',
-  cta: { label: 'View our pipeline', to: '/pipeline' },
+  eyebrow: 'Our Portfolio',
+  title: 'Made in Sri Lanka, one batch at a time.',
+  body: 'Our skin care range is available today. Our medicines are being developed at our new Mawanella facility.',
+  cta: { label: 'View our portfolio', to: '/pipeline' },
 }
 
 export const storiesHeading = {

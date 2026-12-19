@@ -31,7 +31,7 @@ export function PipelineTeaser() {
             <p className="mt-3 text-brand-200">{total.label}</p>
             <Stagger
               as="ul"
-              className="mt-10 grid grid-cols-2 gap-px overflow-hidden rounded-xl bg-white/10 sm:grid-cols-4"
+              className="mt-10 grid grid-cols-2 gap-px overflow-hidden rounded-xl bg-white/10 sm:grid-cols-3"
             >
               {phases.map((stat) => (
                 <StaggerItem as="li" key={stat.label} className="bg-night-2 p-5">

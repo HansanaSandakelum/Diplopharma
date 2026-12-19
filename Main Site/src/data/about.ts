@@ -1,6 +1,6 @@
 import type { IconItem, ImageRef, Milestone } from '@/types/content'
 
-// Copy for the About page. TODO: confirm with Diplopharma — milestones and certifications are placeholders.
+// Copy for the About page. TODO: confirm with Diplopharma — certifications are placeholders.
 
 export const aboutHero = {
   eyebrow: 'OUR PURPOSE',
@@ -18,39 +18,24 @@ export const aboutHero = {
 
 export const milestones: Milestone[] = [
   {
-    year: '[YEAR]',
-    title: 'Founded',
-    body: 'Diplopharma is founded by a small team of scientists and physicians.',
+    year: 'Jan 2025',
+    title: 'Groundbreaking',
+    body: 'Groundbreaking ceremony at Siyambalapitiya, Mawanella.',
   },
   {
-    year: '[YEAR]',
-    title: 'First laboratory',
-    body: 'Our first research laboratory opens, focused on immunology.',
+    year: '2025–26',
+    title: 'Construction',
+    body: 'Construction and installation of process equipment and utilities.',
   },
   {
-    year: '[YEAR]',
-    title: 'Manufacturing',
-    body: 'A GMP-certified manufacturing site begins production.',
+    year: 'Sep 2026',
+    title: 'Quality systems',
+    body: 'Quality Manual and QMS framework approved.',
   },
   {
-    year: '[YEAR]',
-    title: 'Going global',
-    body: 'Our medicines become available in more than ten markets.',
-  },
-  {
-    year: '[YEAR]',
-    title: 'Research centre',
-    body: 'A new research and innovation centre brings teams together.',
-  },
-  {
-    year: '[YEAR]',
-    title: 'Digital science',
-    body: 'We establish a dedicated Digital & AI Research group.',
-  },
-  {
-    year: '[YEAR]',
-    title: 'Today',
-    body: 'More than 1,500 colleagues serving patients in 30+ markets.',
+    year: '2026 →',
+    title: 'Next steps',
+    body: 'Commissioning, qualification and regulatory licensing.',
   },
 ]
 

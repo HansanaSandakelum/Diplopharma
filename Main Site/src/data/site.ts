@@ -29,7 +29,7 @@ export const pharmacovigilance = {
 export const mainNav: NavItem[] = [
   { label: 'Science', to: '/science' },
   { label: 'Therapeutic Areas', to: '/therapeutic-areas' },
-  { label: 'Pipeline', to: '/pipeline' },
+  { label: 'Portfolio', to: '/pipeline' },
   { label: 'About', to: '/about' },
   { label: 'Careers', to: '/careers' },
 ]
@@ -50,7 +50,7 @@ export const footerNav: { title: string; links: NavItem[] }[] = [
     links: [
       { label: 'Our science', to: '/science' },
       { label: 'Therapeutic areas', to: '/therapeutic-areas' },
-      { label: 'Pipeline', to: '/pipeline' },
+      { label: 'Portfolio', to: '/pipeline' },
       { label: 'Healthcare professionals', to: '/hcp' },
     ],
   },
@@ -89,9 +89,9 @@ export const legalNav: NavItem[] = [
 export const disclaimers = {
   medical:
     'The information on this website is for general information only and is not medical advice. Always consult a qualified healthcare professional.',
-  pipelineDate: '[DATE]', // TODO: set the "as of" date for pipeline data
+  pipelineDate: 'December 2026',
   pipeline: (date: string) =>
-    `Pipeline information is as of ${date}. Investigational compounds are not approved for use and their safety and efficacy have not been established.`,
+    `Portfolio information is as of ${date}. Products marked In development are not yet available. Release depends on registration with the National Medicines Regulatory Authority (NMRA) of Sri Lanka.`,
 }
 
 // TODO: confirm all office details
