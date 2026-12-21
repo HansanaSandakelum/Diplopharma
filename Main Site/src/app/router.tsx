@@ -33,7 +33,6 @@ export const router = createBrowserRouter([
         lazy: page(() => import('@/pages/TherapeuticAreas/AreaDetailPage')),
       },
       { path: 'pipeline', lazy: page(() => import('@/pages/Pipeline/PipelinePage')) },
-      { path: 'products/:slug', lazy: page(() => import('@/pages/Products/ProductPage')) },
       { path: 'about', lazy: page(() => import('@/pages/About/AboutPage')) },
       {
         path: 'responsibility',
