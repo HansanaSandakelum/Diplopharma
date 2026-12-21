@@ -20,6 +20,7 @@ export const insights: Insight[] = [
     date: '2026-11-12',
     author: 'Diplopharma R&D',
     featured: true,
+    areas: ['oncology'],
     image: {
       src: '/images/news-tumor.webp',
       avif: '/images/news-tumor.avif',
@@ -146,6 +147,7 @@ export const insights: Insight[] = [
     category: 'Partnerships',
     date: '2026-09-04',
     author: 'Diplopharma Newsroom',
+    areas: ['immunology'],
     image: {
       src: '/images/news-collab.webp',
       avif: '/images/news-collab.avif',
@@ -174,6 +176,7 @@ export const insights: Insight[] = [
     category: 'Patients',
     date: '2026-08-19',
     author: 'Clinical Development',
+    areas: ['cardiovascular', 'metabolic-health'],
     image: {
       src: '/images/news-clinic.webp',
       avif: '/images/news-clinic.avif',
@@ -234,6 +237,7 @@ export const insights: Insight[] = [
     category: 'Patients',
     date: '2026-06-10',
     author: 'Neuroscience Research',
+    areas: ['neuroscience'],
     image: {
       src: '/images/news-advisors.webp',
       avif: '/images/news-advisors.avif',

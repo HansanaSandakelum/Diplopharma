@@ -8,7 +8,6 @@ import { readFileSync, writeFileSync, existsSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { insights } from '../src/data/insights'
 import { jobs } from '../src/data/jobs'
-import { pipeline } from '../src/data/pipeline'
 import { therapeuticAreas } from '../src/data/therapeuticAreas'
 
 function readEnvSiteUrl(): string {
@@ -48,7 +47,6 @@ const staticRoutes: Entry[] = [
 const entries: Entry[] = [
   ...staticRoutes,
   ...therapeuticAreas.map((a) => ({ path: `/therapeutic-areas/${a.slug}`, priority: 0.8 })),
-  ...pipeline.map((p) => ({ path: `/products/${p.slug}`, priority: 0.7 })),
   ...insights.map((i) => ({ path: `/news/${i.slug}`, lastmod: i.date, priority: 0.6 })),
   ...jobs.map((j) => ({ path: `/careers/${j.slug}`, lastmod: j.posted, priority: 0.5 })),
 ]

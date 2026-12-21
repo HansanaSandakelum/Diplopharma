@@ -81,10 +81,10 @@ export default function AreaDetailPage() {
         <Section variant="canvas">
           <SectionHeader
             eyebrow="Pipeline"
-            title={`${area.title} products`}
+            title={`${area.title} programs`}
             aside={
               <Button to="/pipeline" variant="secondary" arrow>
-                Full portfolio
+                Full pipeline
               </Button>
             }
           />

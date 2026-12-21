@@ -28,7 +28,7 @@ export default function SciencePage() {
       <DarkStatement lines={scienceStatement} variant="ring" as="p" />
       <ResearchPlatform />
       <StoriesCarousel variant="surface" />
-      <CtaPanel primary={{ label: 'Our portfolio', to: '/pipeline' }} />
+      <CtaPanel primary={{ label: 'Our pipeline', to: '/pipeline' }} />
     </>
   )
 }

@@ -39,12 +39,12 @@ export interface IconItem {
 }
 
 export type TherapeuticAreaSlug =
-  | 'dry-sensitive-skin'
-  | 'acne-scalp'
-  | 'sun-even-tone'
-  | 'prescription-skin-care'
-  | 'pain-fever-breathing'
-  | 'digestive-oral-health'
+  | 'oncology'
+  | 'cardiovascular'
+  | 'immunology'
+  | 'neuroscience'
+  | 'metabolic-health'
+  | 'infectious-diseases'
 
 export interface TherapeuticArea {
   slug: TherapeuticAreaSlug
@@ -62,11 +62,10 @@ export interface TherapeuticArea {
   art: ArtName
 }
 
-export type Phase = 'available' | 'registration' | 'development'
+export type Phase = 'discovery' | 'preclinical' | 'phase1' | 'phase2' | 'phase3' | 'regulatory'
 
 export interface PipelineProgram {
   code: string
-  slug: string
   name?: string
   modality: string
   indication: string
@@ -74,38 +73,6 @@ export interface PipelineProgram {
   phase: Phase
   partner?: string
   summary: string
-  image?: ImageRef
-  ingredients?: string[]
-  howToUse?: string
-  cautions?: string
-  buyUrl?: string
-  description?: string
-  images?: ImageRef[]
-  videoUrl?: string
-  price?: string
-  highlights?: string[]
-  formula?: { heading: string; body: string; image?: ImageRef }
-  bannerVideo?: { heading: string; videoUrl: string }
-  explainer?: { heading: string; image: ImageRef; labels: string[] }
-  freeOf?: string[]
-  /** Rows compared across two columns; a value is a tick (true), a dash (false) or text. */
-  comparison?: {
-    heading?: string
-    columns?: [string, string]
-    rows: string[]
-    ours: (boolean | string)[]
-    others: (boolean | string)[]
-  }
-  sizes?: { label: string; buyUrl?: string }[]
-  faqs?: Faq[]
-  reviews?: { name: string; rating: number; text: string }[]
-  ingredientDetails?: { name: string; amount?: string; note?: string }[]
-  routine?: { label: string; title: string; text: string }[]
-  /** Slug of another product */
-  pairsWith?: string
-  bannerHeading?: string
-  /** Up to 4 tiles */
-  benefitTiles?: { title: string; text: string }[]
 }
 
 export interface Story {

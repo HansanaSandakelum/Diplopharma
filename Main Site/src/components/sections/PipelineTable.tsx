@@ -12,14 +12,14 @@ import { EASE_OUT } from '@/lib/motion'
 import type { Phase, PipelineProgram, TherapeuticAreaSlug } from '@/types/content'
 
 const COLS =
-  'md:grid-cols-[minmax(0,1.6fr)_minmax(0,1.1fr)_minmax(0,1.3fr)_minmax(0,0.9fr)_minmax(0,2fr)_40px]'
+  'md:grid-cols-[96px_minmax(0,1.1fr)_minmax(0,1.3fr)_minmax(0,0.9fr)_minmax(0,2fr)_40px]'
 
 function PhaseBar({ phase }: { phase: Phase }) {
   const idx = phaseIndex(phase)
   return (
     <span className="block w-full">
       <span
-        className="relative grid h-2 grid-cols-3 gap-0.5 overflow-hidden rounded-full"
+        className="relative grid h-2 grid-cols-6 gap-0.5 overflow-hidden rounded-full"
         aria-hidden="true"
       >
         {phases.map((p) => (
@@ -63,30 +63,25 @@ function ProgramRow({ program }: { program: PipelineProgram }) {
       className="border-b border-line bg-white md:bg-transparent"
     >
       <RadixAccordion.Header asChild>
-        <h3
-          className={cn(
-            'grid gap-4 px-5 py-5 font-sans text-base font-normal transition-colors hover:bg-brand-50 md:items-center md:gap-6 md:px-4',
-            COLS,
-          )}
-        >
-          {/* The name links to the product page; it sits beside the expand button, never inside it. */}
-          <Link
-            to={`/products/${program.slug}`}
-            className="self-start font-display font-medium text-ink underline-offset-4 hover:text-brand-700 hover:underline md:self-center"
+        <h3 className="font-sans text-base font-normal">
+          <RadixAccordion.Trigger
+            className={cn(
+              'group grid w-full gap-4 px-5 py-5 text-left transition-colors hover:bg-brand-50 md:items-center md:gap-6 md:px-4',
+              COLS,
+            )}
           >
-            {program.code}
-          </Link>
-          <RadixAccordion.Trigger className="group relative grid gap-4 pr-10 text-left md:col-span-5 md:grid-cols-subgrid md:items-center md:gap-6 md:pr-0">
-            <span className="sr-only">Details for {program.code}: </span>
-            <ChevronDown
-              aria-hidden="true"
-              strokeWidth={1.5}
-              className="absolute top-0 right-0 size-5 text-muted transition-transform duration-300 group-data-[state=open]:rotate-180 md:hidden"
-            />
-            <Cell label="Form" className="text-ink-soft">
+            <span className="flex items-center justify-between md:block">
+              <span className="font-display font-medium text-ink">{program.code}</span>
+              <ChevronDown
+                aria-hidden="true"
+                strokeWidth={1.5}
+                className="size-5 text-muted transition-transform duration-300 group-data-[state=open]:rotate-180 md:hidden"
+              />
+            </span>
+            <Cell label="Modality" className="text-ink-soft">
               {program.modality}
             </Cell>
-            <Cell label="Use" className="text-ink">
+            <Cell label="Indication" className="text-ink">
               {program.indication}
             </Cell>
             <Cell label="Area">
@@ -108,14 +103,10 @@ function ProgramRow({ program }: { program: PipelineProgram }) {
             <p className="text-ink-soft">{program.summary}</p>
           </div>
           <div className="flex flex-col gap-3 text-sm md:col-span-2 lg:col-span-1">
-            <Link
-              to={`/products/${program.slug}`}
-              className="inline-flex min-h-11 items-center gap-1.5 self-start rounded-full bg-ink px-4 font-medium text-white transition-colors hover:bg-night-2"
-            >
-              View product
-              <ArrowRight aria-hidden="true" strokeWidth={1.5} className="size-4" />
-              <span className="sr-only">: {program.code}</span>
-            </Link>
+            <p>
+              <span className="text-muted">Partner: </span>
+              <span className="text-ink">{program.partner ?? 'Wholly owned'}</span>
+            </p>
             <Link
               to={`/therapeutic-areas/${program.area}`}
               className="inline-flex min-h-11 items-center gap-1.5 font-medium text-brand-700 hover:text-ink"
@@ -178,14 +169,14 @@ export function PipelineTable({ programs = pipeline, filters = true }: PipelineT
           </div>
           <div className="flex flex-col gap-2">
             <label htmlFor={`${id}-phase`} className="text-sm font-medium text-ink">
-              Stage
+              Phase
             </label>
             <Select
               id={`${id}-phase`}
               value={phase}
               onChange={(e) => setPhase(e.target.value as Phase | 'all')}
             >
-              <option value="all">All stages</option>
+              <option value="all">All phases</option>
               {phases.map((p) => (
                 <option key={p.id} value={p.id}>
                   {p.label}
@@ -208,7 +199,7 @@ export function PipelineTable({ programs = pipeline, filters = true }: PipelineT
                 type="search"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Product name, e.g. Moly"
+                placeholder="Program code, e.g. DP-101"
                 className="pl-10"
               />
             </div>
@@ -241,11 +232,11 @@ export function PipelineTable({ programs = pipeline, filters = true }: PipelineT
           )}
           aria-hidden="true"
         >
-          <span>Product</span>
-          <span>Form</span>
-          <span>Use</span>
+          <span>Program</span>
+          <span>Modality</span>
+          <span>Indication</span>
           <span>Area</span>
-          <span className="grid grid-cols-3 gap-0.5">
+          <span className="grid grid-cols-6 gap-0.5">
             {phases.map((p) => (
               <span key={p.id} className="truncate" title={p.label}>
                 {p.short}
