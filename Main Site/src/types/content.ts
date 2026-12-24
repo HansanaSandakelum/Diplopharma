@@ -39,12 +39,12 @@ export interface IconItem {
 }
 
 export type TherapeuticAreaSlug =
-  | 'oncology'
-  | 'cardiovascular'
-  | 'immunology'
-  | 'neuroscience'
-  | 'metabolic-health'
-  | 'infectious-diseases'
+  | 'dermatology'
+  | 'anti-infectives-antiseptics'
+  | 'respiratory-allergy'
+  | 'digestive-health'
+  | 'pain-fever'
+  | 'oral-care'
 
 export interface TherapeuticArea {
   slug: TherapeuticAreaSlug
@@ -62,7 +62,7 @@ export interface TherapeuticArea {
   art: ArtName
 }
 
-export type Phase = 'discovery' | 'preclinical' | 'phase1' | 'phase2' | 'phase3' | 'regulatory'
+export type Phase = 'development' | 'registration' | 'available'
 
 export interface PipelineProgram {
   code: string

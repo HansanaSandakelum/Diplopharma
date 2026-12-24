@@ -1,4 +1,4 @@
-import { FlaskConical, ListChecks, Stethoscope } from 'lucide-react'
+import { FlaskConical, ListChecks, Pill, Sparkles, Stethoscope } from 'lucide-react'
 import { Link } from 'react-router'
 import { Logo } from '@/components/layout/Logo'
 import { therapeuticAreas } from '@/data/therapeuticAreas'
@@ -15,9 +15,22 @@ const learnMore = [
   { label: 'Healthcare professionals', to: '/hcp', icon: Stethoscope },
 ]
 
-// Split the areas evenly over two columns (the first gets the extra one if odd).
-const half = Math.ceil(therapeuticAreas.length / 2)
-const areaColumns = [therapeuticAreas.slice(0, half), therapeuticAreas.slice(half)]
+const mainAreas = [
+  {
+    label: 'Cosmetic',
+    to: '/therapeutic-areas/cosmetic',
+    icon: Sparkles,
+    short: 'Our dermatology skin care range, made in Mawanella.',
+    planned: false,
+  },
+  {
+    label: 'Pharmaceutical',
+    to: '/therapeutic-areas/pharmaceutical',
+    icon: Pill,
+    short: 'Medicines planned for our new plant in Mawanella.',
+    planned: true,
+  },
+]
 
 const blueLink = 'text-[14px] font-medium text-[#2563eb] hover:underline underline-offset-4'
 const columnHeading = 'mb-4 text-[13px] font-normal text-muted'
@@ -54,42 +67,72 @@ export function TherapeuticAreasMenu({ onNavigate }: TherapeuticAreasMenuProps) 
             />
           </div>
 
-          {/* Areas, two columns (same gap as the outer grid, so all three columns match) */}
-          <div className="col-span-2 min-w-0">
-            <p className={columnHeading}>Our therapeutic areas</p>
-            <div className="grid grid-cols-2 gap-x-[44px]">
-              {areaColumns.map((column, i) => (
-                <ul key={i} className="flex flex-col gap-1">
-                  {column.map((area) => {
-                    const Icon = icons[area.icon]
-                    return (
-                      <li key={area.slug}>
-                        <Link
-                          to={`/therapeutic-areas/${area.slug}`}
-                          onClick={onNavigate}
-                          className="group flex gap-3 rounded-lg px-2 py-2.5 -mx-2"
-                        >
-                          <Icon
-                            size={18}
-                            strokeWidth={1.5}
-                            className="mt-0.5 shrink-0 text-muted"
-                            aria-hidden="true"
-                          />
-                          <span className="flex flex-col">
-                            <span className="text-[15px] font-normal text-ink transition-colors group-hover:text-[#2563eb]">
-                              {area.title}
-                            </span>
-                            <span className="mt-0.5 text-[12.5px] leading-snug text-muted">
-                              {area.short}
-                            </span>
-                          </span>
-                        </Link>
-                      </li>
-                    )
-                  })}
-                </ul>
+          {/* Main areas */}
+          <div className="min-w-0">
+            <p className={columnHeading}>Main areas</p>
+            <ul className="flex flex-col gap-1">
+              {mainAreas.map(({ label, to, icon: Icon, short, planned }) => (
+                <li key={to}>
+                  <Link
+                    to={to}
+                    onClick={onNavigate}
+                    className="group flex gap-3 rounded-lg px-2 py-2.5 -mx-2"
+                  >
+                    <Icon
+                      size={18}
+                      strokeWidth={1.5}
+                      className="mt-0.5 shrink-0 text-muted"
+                      aria-hidden="true"
+                    />
+                    <span className="flex flex-col">
+                      <span className="flex items-baseline gap-2">
+                        <span className="text-[15px] font-normal text-ink transition-colors group-hover:text-[#2563eb]">
+                          {label}
+                        </span>
+                        {planned && (
+                          <span className="text-[11px] font-medium text-[#2563eb]">Planned</span>
+                        )}
+                      </span>
+                      <span className="mt-0.5 text-[12.5px] leading-snug text-muted">{short}</span>
+                    </span>
+                  </Link>
+                </li>
               ))}
-            </div>
+            </ul>
+          </div>
+
+          {/* Therapeutic areas, one column */}
+          <div className="min-w-0">
+            <p className={columnHeading}>Our therapeutic areas</p>
+            <ul className="flex flex-col gap-1">
+              {therapeuticAreas.map((area) => {
+                const Icon = icons[area.icon]
+                return (
+                  <li key={area.slug}>
+                    <Link
+                      to={`/therapeutic-areas/${area.slug}`}
+                      onClick={onNavigate}
+                      className="group flex gap-3 rounded-lg px-2 py-2.5 -mx-2"
+                    >
+                      <Icon
+                        size={18}
+                        strokeWidth={1.5}
+                        className="mt-0.5 shrink-0 text-muted"
+                        aria-hidden="true"
+                      />
+                      <span className="flex flex-col">
+                        <span className="text-[15px] font-normal text-ink transition-colors group-hover:text-[#2563eb]">
+                          {area.title}
+                        </span>
+                        <span className="mt-0.5 text-[12.5px] leading-snug text-muted">
+                          {area.short}
+                        </span>
+                      </span>
+                    </Link>
+                  </li>
+                )
+              })}
+            </ul>
           </div>
 
           {/* Learn more */}

@@ -12,28 +12,37 @@ import { EASE_OUT } from '@/lib/motion'
 import type { Phase, PipelineProgram, TherapeuticAreaSlug } from '@/types/content'
 
 const COLS =
-  'md:grid-cols-[96px_minmax(0,1.1fr)_minmax(0,1.3fr)_minmax(0,0.9fr)_minmax(0,2fr)_40px]'
+  'md:grid-cols-[minmax(0,1.6fr)_minmax(0,0.8fr)_minmax(0,1.1fr)_minmax(0,0.9fr)_minmax(0,1.6fr)_40px]'
+
+/** Several products share a name (e.g. cream and ointment), so rows are told apart by name, form and strength. */
+const rowId = (p: PipelineProgram) => `${p.code} · ${p.modality} · ${p.indication}`
+
+const barFill = {
+  hidden: { scaleX: 0 },
+  visible: { scaleX: 1, transition: { duration: 2.8, ease: EASE_OUT } },
+}
 
 function PhaseBar({ phase }: { phase: Phase }) {
   const idx = phaseIndex(phase)
   return (
     <span className="block w-full">
-      <span
-        className="relative grid h-2 grid-cols-6 gap-0.5 overflow-hidden rounded-full"
+      {/* The track watches the viewport; the fill follows through variants, so its own scale never affects detection. */}
+      <motion.span
+        className="relative grid h-2 grid-cols-3 gap-0.5 overflow-hidden rounded-full"
         aria-hidden="true"
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: false, amount: 0.3 }}
       >
         {phases.map((p) => (
           <span key={p.id} className="bg-brand-100" />
         ))}
         <motion.span
           className="absolute inset-y-0 left-0 origin-left rounded-full bg-linear-to-r from-brand-400 to-brand-600"
-          style={{ width: `${((idx + 1) / phases.length) * 100}%` }}
-          initial={{ scaleX: 0 }}
-          whileInView={{ scaleX: 1 }}
-          viewport={{ once: true, amount: 0.8 }}
-          transition={{ duration: 1, ease: EASE_OUT, delay: 0.1 }}
+          style={{ width: `${((idx + 1) / phases.length) * 100}%`, originX: 0 }}
+          variants={barFill}
         />
-      </span>
+      </motion.span>
       <span className="mt-2 block text-xs font-medium text-brand-700">{phaseLabel(phase)}</span>
     </span>
   )
@@ -59,7 +68,7 @@ function Cell({
 function ProgramRow({ program }: { program: PipelineProgram }) {
   return (
     <RadixAccordion.Item
-      value={program.code}
+      value={rowId(program)}
       className="border-b border-line bg-white md:bg-transparent"
     >
       <RadixAccordion.Header asChild>
@@ -78,10 +87,10 @@ function ProgramRow({ program }: { program: PipelineProgram }) {
                 className="size-5 text-muted transition-transform duration-300 group-data-[state=open]:rotate-180 md:hidden"
               />
             </span>
-            <Cell label="Modality" className="text-ink-soft">
+            <Cell label="Form" className="text-ink-soft">
               {program.modality}
             </Cell>
-            <Cell label="Indication" className="text-ink">
+            <Cell label="Strength & pack" className="text-ink">
               {program.indication}
             </Cell>
             <Cell label="Area">
@@ -103,10 +112,12 @@ function ProgramRow({ program }: { program: PipelineProgram }) {
             <p className="text-ink-soft">{program.summary}</p>
           </div>
           <div className="flex flex-col gap-3 text-sm md:col-span-2 lg:col-span-1">
-            <p>
-              <span className="text-muted">Partner: </span>
-              <span className="text-ink">{program.partner ?? 'Wholly owned'}</span>
-            </p>
+            {program.partner && (
+              <p>
+                <span className="text-muted">Partner: </span>
+                <span className="text-ink">{program.partner}</span>
+              </p>
+            )}
             <Link
               to={`/therapeutic-areas/${program.area}`}
               className="inline-flex min-h-11 items-center gap-1.5 font-medium text-brand-700 hover:text-ink"
@@ -169,14 +180,14 @@ export function PipelineTable({ programs = pipeline, filters = true }: PipelineT
           </div>
           <div className="flex flex-col gap-2">
             <label htmlFor={`${id}-phase`} className="text-sm font-medium text-ink">
-              Phase
+              Stage
             </label>
             <Select
               id={`${id}-phase`}
               value={phase}
               onChange={(e) => setPhase(e.target.value as Phase | 'all')}
             >
-              <option value="all">All phases</option>
+              <option value="all">All stages</option>
               {phases.map((p) => (
                 <option key={p.id} value={p.id}>
                   {p.label}
@@ -199,7 +210,7 @@ export function PipelineTable({ programs = pipeline, filters = true }: PipelineT
                 type="search"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Program code, e.g. DP-101"
+                placeholder="Product name, e.g. Clobetasol"
                 className="pl-10"
               />
             </div>
@@ -221,7 +232,7 @@ export function PipelineTable({ programs = pipeline, filters = true }: PipelineT
       )}
 
       <p className="mt-8 text-sm text-muted" role="status" aria-live="polite">
-        Showing {visible.length} of {programs.length} programs
+        Showing {visible.length} of {programs.length} products
       </p>
 
       <div className="mt-4 overflow-hidden rounded-card border border-line bg-white md:bg-surface">
@@ -232,11 +243,11 @@ export function PipelineTable({ programs = pipeline, filters = true }: PipelineT
           )}
           aria-hidden="true"
         >
-          <span>Program</span>
-          <span>Modality</span>
-          <span>Indication</span>
+          <span>Product</span>
+          <span>Form</span>
+          <span>Strength &amp; pack</span>
           <span>Area</span>
-          <span className="grid grid-cols-6 gap-0.5">
+          <span className="grid grid-cols-3 gap-0.5">
             {phases.map((p) => (
               <span key={p.id} className="truncate" title={p.label}>
                 {p.short}
@@ -248,11 +259,11 @@ export function PipelineTable({ programs = pipeline, filters = true }: PipelineT
         {visible.length > 0 ? (
           <RadixAccordion.Root type="multiple" className="-mb-px">
             {visible.map((program) => (
-              <ProgramRow key={program.code} program={program} />
+              <ProgramRow key={rowId(program)} program={program} />
             ))}
           </RadixAccordion.Root>
         ) : (
-          <p className="px-6 py-16 text-center text-ink-soft">No programs match these filters.</p>
+          <p className="px-6 py-16 text-center text-ink-soft">No products match these filters.</p>
         )}
       </div>
     </div>

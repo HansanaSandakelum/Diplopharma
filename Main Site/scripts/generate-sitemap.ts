@@ -30,6 +30,8 @@ const staticRoutes: Entry[] = [
   { path: '/', priority: 1 },
   { path: '/science', priority: 0.9 },
   { path: '/therapeutic-areas', priority: 0.9 },
+  { path: '/therapeutic-areas/cosmetic', priority: 0.8 },
+  { path: '/therapeutic-areas/pharmaceutical', priority: 0.8 },
   { path: '/pipeline', priority: 0.9 },
   { path: '/about', priority: 0.8 },
   { path: '/responsibility', priority: 0.7 },

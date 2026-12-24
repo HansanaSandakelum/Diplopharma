@@ -29,6 +29,14 @@ export const router = createBrowserRouter([
         lazy: page(() => import('@/pages/TherapeuticAreas/AreasIndexPage')),
       },
       {
+        path: 'therapeutic-areas/cosmetic',
+        lazy: page(() => import('@/pages/TherapeuticAreas/CosmeticAreasPage')),
+      },
+      {
+        path: 'therapeutic-areas/pharmaceutical',
+        lazy: page(() => import('@/pages/TherapeuticAreas/PharmaAreasPage')),
+      },
+      {
         path: 'therapeutic-areas/:slug',
         lazy: page(() => import('@/pages/TherapeuticAreas/AreaDetailPage')),
       },

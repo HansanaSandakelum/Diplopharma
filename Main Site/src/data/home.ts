@@ -142,7 +142,7 @@ export const focusAreas = {
 export const pipelineTeaser = {
   eyebrow: 'Our Pipeline',
   title: 'Progress you can see.',
-  body: 'A balanced portfolio of programs, from early discovery to regulatory review.',
+  body: 'Medicines planned for our new pharmaceutical plant, from development to availability.',
   cta: { label: 'View our pipeline', to: '/pipeline' },
 }
 

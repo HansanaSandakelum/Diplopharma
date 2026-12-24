@@ -89,9 +89,9 @@ export const legalNav: NavItem[] = [
 export const disclaimers = {
   medical:
     'The information on this website is for general information only and is not medical advice. Always consult a qualified healthcare professional.',
-  pipelineDate: '[DATE]', // TODO: set the "as of" date for pipeline data
+  pipelineDate: 'December 2026',
   pipeline: (date: string) =>
-    `Pipeline information is as of ${date}. Investigational compounds are not approved for use and their safety and efficacy have not been established.`,
+    `Pipeline information is as of ${date}. Products shown are in development and not yet available. Availability depends on approval by the NMRA.`,
 }
 
 // TODO: confirm all office details

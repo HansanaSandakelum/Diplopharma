@@ -1,3 +1,4 @@
+import { phases, pipeline } from '@/data/pipeline'
 import type { Stat } from '@/types/content'
 
 // TODO: confirm every number in this file with Diplopharma.
@@ -15,12 +16,14 @@ export const impactStats: Stat[] = [
   { value: 10, suffix: 'M+', label: 'Patients Reached' },
 ]
 
+/** Real counts, worked out from the pipeline data. */
 export const pipelineStats: Stat[] = [
-  { value: 40, suffix: '+', label: 'Therapies in development' },
-  { value: 12, suffix: '+', label: 'Phase 1' },
-  { value: 10, suffix: '+', label: 'Phase 2' },
-  { value: 8, suffix: '+', label: 'Phase 3' },
-  { value: 4, suffix: '+', label: 'Regulatory review' },
+  { value: pipeline.length, suffix: '', label: 'Products in our pipeline' },
+  ...phases.map((stage) => ({
+    value: pipeline.filter((p) => p.phase === stage.id).length,
+    suffix: '',
+    label: stage.label,
+  })),
 ]
 
 export const peopleStats: Stat[] = [
