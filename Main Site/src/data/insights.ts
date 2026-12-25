@@ -20,6 +20,7 @@ export const insights: Insight[] = [
     date: '2026-11-12',
     author: 'Diplopharma R&D',
     featured: true,
+    areas: ['dermatology'],
     image: {
       src: '/images/news-tumor.webp',
       avif: '/images/news-tumor.avif',
@@ -113,6 +114,7 @@ export const insights: Insight[] = [
     category: 'Responsibility',
     date: '2026-09-30',
     author: 'Global Access Team',
+    areas: ['anti-infectives-antiseptics'],
     image: {
       src: '/images/news-access.webp',
       avif: '/images/news-access.avif',
@@ -146,6 +148,7 @@ export const insights: Insight[] = [
     category: 'Partnerships',
     date: '2026-09-04',
     author: 'Diplopharma Newsroom',
+    areas: ['oral-care'],
     image: {
       src: '/images/news-collab.webp',
       avif: '/images/news-collab.avif',
@@ -174,6 +177,7 @@ export const insights: Insight[] = [
     category: 'Patients',
     date: '2026-08-19',
     author: 'Clinical Development',
+    areas: ['respiratory-allergy', 'digestive-health'],
     image: {
       src: '/images/news-clinic.webp',
       avif: '/images/news-clinic.avif',
@@ -234,6 +238,7 @@ export const insights: Insight[] = [
     category: 'Patients',
     date: '2026-06-10',
     author: 'Neuroscience Research',
+    areas: ['pain-fever'],
     image: {
       src: '/images/news-advisors.webp',
       avif: '/images/news-advisors.avif',
