@@ -70,6 +70,7 @@ export interface PipelineProgram {
   modality: string
   indication: string
   area: TherapeuticAreaSlug
+  category?: string
   phase: Phase
   partner?: string
   summary: string

@@ -89,7 +89,7 @@ export default function AreaDetailPage() {
             }
           />
           <Reveal className="mt-10">
-            <PipelineTable programs={programs} filters={false} />
+            <PipelineTable programs={programs} filters={false} grouped />
           </Reveal>
           <p className="mt-6 max-w-3xl text-sm text-muted">
             {disclaimers.pipeline(disclaimers.pipelineDate)}
