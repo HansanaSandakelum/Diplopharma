@@ -2,7 +2,7 @@ import type { TherapeuticArea, TherapeuticAreaSlug } from '@/types/content'
 
 // Areas and copy from docs/areas-and-products-v3.md, Part A. Images are the earlier six, re-used for now.
 
-export const therapeuticAreas: TherapeuticArea[] = [
+export const allTherapeuticAreas: TherapeuticArea[] = [
   {
     slug: 'dermatology',
     title: 'Dermatology',
@@ -10,6 +10,7 @@ export const therapeuticAreas: TherapeuticArea[] = [
     heading: 'Skin care that starts with the skin.',
     body: 'Skin is where Diplo began. Our dermatology range brings together trusted topical medicines for inflammation, acne, pigmentation and dry, rough skin.',
     overview: [
+      'Skin conditions are common, visible and often long-lasting.',
       'Our story started with a focused dermatology range developed with dermatologists, healthcare professionals and hospital pharmacists. Our planned medicines build on that experience.',
       'The range covers topical corticosteroids, acne treatments and skin care medicines, planned for our new pharmaceutical plant in Mawanella.',
     ],
@@ -17,27 +18,53 @@ export const therapeuticAreas: TherapeuticArea[] = [
       {
         title: 'Inflammation and itch',
         body: 'Topical corticosteroids in several strengths, from mild to potent.',
+        detail:
+          'Topical corticosteroids in several strengths, from mild to potent, so doctors can match the medicine to the condition and the area of skin.',
+        tags: ['Eczema', 'Contact dermatitis', 'Psoriasis'],
+        note: 'Used for the shortest time needed, on medical advice.',
       },
-      { title: 'Acne', body: 'Gels and creams with benzoyl peroxide, retinoids and clindamycin.' },
-      { title: 'Pigmentation', body: 'A combination cream for uneven skin tone.' },
-      { title: 'Dry and scaly skin', body: 'Urea, lactic acid and salicylic acid preparations.' },
+      {
+        title: 'Acne',
+        body: 'Gels and creams with benzoyl peroxide, retinoids and clindamycin.',
+        detail:
+          'Gels and creams with benzoyl peroxide, retinoids, azelaic acid and clindamycin. They act on blocked pores, bacteria and inflammation.',
+        tags: ['Blackheads and whiteheads', 'Inflamed spots'],
+        note: 'Topical antibiotics are not used on their own, to limit resistance.',
+      },
+      {
+        title: 'Pigmentation',
+        body: 'A combination cream for uneven skin tone.',
+        detail:
+          "A combination cream for uneven skin tone such as melasma, for use under a doctor's supervision and alongside daily sun protection.",
+        tags: ['Melasma'],
+        note: 'For a diagnosed condition, not for lightening natural skin colour.',
+      },
+      {
+        title: 'Dry and scaly skin',
+        body: 'Urea, lactic acid and salicylic acid preparations.',
+        detail:
+          'Urea, lactic acid and salicylic acid preparations that help skin hold water and soften thick, rough scale, and a selenium sulfide scalp preparation.',
+        tags: ['Very dry skin', 'Ichthyosis', 'Rough, thickened skin'],
+        note: 'Urea and lactic acid help skin hold water. Salicylic acid softens thick scale.',
+      },
     ],
     icon: 'handHeart',
     hotspot: { x: 24, y: 58 },
     hotspotLabel: 'Skin',
     image: {
-      src: '/images/area-oncology.webp',
-      avif: '/images/area-oncology.avif',
+      src: '/images/area-dermatology.webp',
+      avif: '/images/area-dermatology.avif',
       width: 1600,
       height: 1000,
-      alt: 'Fluorescence microscopy of cancer cells stained purple and blue',
-      hint: 'Oncology lab photo',
+      alt: 'Blue cream swirl in a white arch',
+      hint: 'Dermatology cream image',
       art: 'cells',
     },
     art: 'cells',
   },
   {
     slug: 'anti-infectives-antiseptics',
+    hidden: true,
     title: 'Anti-infectives & Antiseptics',
     short: 'Antibiotics, antifungals and antiseptics for everyday infections.',
     heading: 'Clear treatment for common infections.',
@@ -62,12 +89,12 @@ export const therapeuticAreas: TherapeuticArea[] = [
     hotspot: { x: 78, y: 70 },
     hotspotLabel: 'Wounds',
     image: {
-      src: '/images/area-infectious.webp',
-      avif: '/images/area-infectious.avif',
+      src: '/images/area-anti-infectives-antiseptics.webp',
+      avif: '/images/area-anti-infectives-antiseptics.avif',
       width: 1600,
       height: 1000,
-      alt: 'Microscopy render of blue bacteria',
-      hint: 'Microbiology lab photo',
+      alt: 'Blue shield with germs in a white arch',
+      hint: 'Anti-infectives shield image',
       art: 'petri',
     },
     art: 'petri',
@@ -95,12 +122,12 @@ export const therapeuticAreas: TherapeuticArea[] = [
     hotspot: { x: 37, y: 48 },
     hotspotLabel: 'Lungs',
     image: {
-      src: '/images/area-cardiovascular.webp',
-      avif: '/images/area-cardiovascular.avif',
+      src: '/images/area-respiratory-allergy.webp',
+      avif: '/images/area-respiratory-allergy.avif',
       width: 1600,
       height: 1000,
-      alt: 'Stethoscope resting on a green clinical blanket',
-      hint: 'Cardiology clinic photo',
+      alt: 'Blue lungs in a white arch',
+      hint: 'Respiratory lungs image',
       art: 'sphere',
     },
     art: 'sphere',
@@ -125,12 +152,12 @@ export const therapeuticAreas: TherapeuticArea[] = [
     hotspot: { x: 61, y: 69 },
     hotspotLabel: 'Stomach',
     image: {
-      src: '/images/area-metabolic.webp',
-      avif: '/images/area-metabolic.avif',
+      src: '/images/area-digestive-health.webp',
+      avif: '/images/area-digestive-health.avif',
       width: 1600,
       height: 1000,
-      alt: 'Person checking their blood sugar with a glucose meter',
-      hint: 'Metabolic research photo',
+      alt: 'Blue stomach in a white arch',
+      hint: 'Digestive stomach image',
       art: 'capsule',
     },
     art: 'capsule',
@@ -155,12 +182,12 @@ export const therapeuticAreas: TherapeuticArea[] = [
     hotspot: { x: 75, y: 38 },
     hotspotLabel: 'Joints',
     image: {
-      src: '/images/area-neuroscience.webp',
-      avif: '/images/area-neuroscience.avif',
+      src: '/images/area-pain-fever.webp',
+      avif: '/images/area-pain-fever.avif',
       width: 1600,
       height: 1000,
-      alt: 'Iridescent render of a human brain on a blue background',
-      hint: 'Neuroscience lab photo',
+      alt: 'Thermometer and tablet in a white arch',
+      hint: 'Pain and fever image',
       art: 'molecule',
     },
     art: 'molecule',
@@ -188,19 +215,85 @@ export const therapeuticAreas: TherapeuticArea[] = [
     hotspot: { x: 50, y: 9 },
     hotspotLabel: 'Mouth',
     image: {
-      src: '/images/area-immunology.webp',
-      avif: '/images/area-immunology.avif',
+      src: '/images/area-oral-care.webp',
+      avif: '/images/area-oral-care.avif',
       width: 1600,
       height: 1000,
-      alt: 'Gloved hand drawing a dose into a syringe',
-      hint: 'Immunology lab photo',
+      alt: 'Tooth and toothbrush in a white arch',
+      hint: 'Oral care image',
       art: 'bubbles',
     },
     art: 'bubbles',
   },
+  {
+    slug: 'nutraceuticals',
+    title: 'Nutraceuticals',
+    short: 'Vitamin syrups and drops for the family.',
+    heading: 'Everyday vitamins in liquid form.',
+    body: 'We plan liquid vitamin products that are easy to measure and easy to give, for children and adults.',
+    overview: [
+      'The range includes multivitamin drops and a B vitamin complex syrup with folic acid and vitamin C.',
+      'Each is planned for our new pharmaceutical plant in Mawanella.',
+    ],
+    subTopics: [
+      { title: 'Multivitamin drops', body: 'Drops in a 15 ml bottle.' },
+      {
+        title: 'B vitamin complex',
+        body: 'B vitamins with folic acid and vitamin C, as a syrup.',
+      },
+      { title: 'Liquid forms', body: 'Syrups and drops that are easy to measure.' },
+      { title: 'Family sizes', body: 'Planned in 15 ml, 100 ml and 200 ml bottles.' },
+    ],
+    icon: 'sparkles',
+    hotspot: { x: 50, y: 30 },
+    hotspotLabel: 'Whole body',
+    image: {
+      src: '/images/area-nutraceuticals.webp',
+      avif: '/images/area-nutraceuticals.avif',
+      width: 1600,
+      height: 1000,
+      alt: 'Capsule with leaves in a white arch',
+      hint: 'Nutraceuticals capsule image',
+      art: 'capsule',
+    },
+    art: 'capsule',
+  },
+  {
+    slug: 'oral-anti-infectives',
+    title: 'Oral Anti-infectives',
+    short: 'Oral suspensions for bacterial infections and worms.',
+    heading: 'Liquid medicines for common infections.',
+    body: 'We plan oral suspensions for bacterial infections and for worms.',
+    overview: [
+      'The range includes clarithromycin, erythromycin and azithromycin suspensions, and a pyrantel pamoate suspension.',
+      'Each is planned for our new pharmaceutical plant in Mawanella.',
+    ],
+    subTopics: [
+      { title: 'Antibiotic suspensions', body: 'Clarithromycin, erythromycin and azithromycin.' },
+      { title: 'Worm treatment', body: 'Pyrantel pamoate suspension.' },
+      { title: 'Oral suspensions', body: 'All four are planned as liquids taken by mouth.' },
+      { title: 'Pack sizes', body: 'Planned in 10 ml, 15 ml, 20 ml and 100 ml bottles.' },
+    ],
+    icon: 'bug',
+    hotspot: { x: 63, y: 48 },
+    hotspotLabel: 'Infections',
+    image: {
+      src: '/images/area-oral-anti-infectives.webp',
+      avif: '/images/area-oral-anti-infectives.avif',
+      width: 1600,
+      height: 1000,
+      alt: 'Capsule, tablet and germs in a white arch',
+      hint: 'Oral anti-infectives image',
+      art: 'petri',
+    },
+    art: 'petri',
+  },
 ]
 
+/** The areas shown in menus, grids and filters. */
+export const therapeuticAreas = allTherapeuticAreas.filter((a) => !a.hidden)
+
 export const getArea = (slug: string): TherapeuticArea | undefined =>
-  therapeuticAreas.find((area) => area.slug === slug)
+  allTherapeuticAreas.find((area) => area.slug === slug)
 
 export const areaTitle = (slug: TherapeuticAreaSlug): string => getArea(slug)?.title ?? slug

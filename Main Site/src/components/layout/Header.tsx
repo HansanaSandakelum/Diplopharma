@@ -18,7 +18,7 @@ const AREAS_MENU_ID = 'therapeutic-areas-menu'
 
 const navItemClass = (active: boolean) =>
   cn(
-    'inline-flex min-h-10 items-center rounded-full px-4 text-[0.9375rem] font-medium transition-colors duration-200',
+    'inline-flex min-h-10 items-center rounded-full px-4 lg:px-3 xl:px-4 text-[0.9375rem] font-medium whitespace-nowrap transition-colors duration-200',
     active ? 'bg-ink text-white' : 'text-ink-soft hover:bg-white hover:text-ink',
   )
 

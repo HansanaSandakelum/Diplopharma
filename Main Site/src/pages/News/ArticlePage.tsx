@@ -1,4 +1,5 @@
 import { ArrowLeft, Link2, Mail } from 'lucide-react'
+import { Fragment, type ReactNode } from 'react'
 import { Link, useParams } from 'react-router'
 import { Container } from '@/components/layout/Container'
 import { Seo } from '@/components/layout/Seo'
@@ -12,10 +13,45 @@ import { getInsight, insights } from '@/data/insights'
 import { formatDate, readingTime } from '@/lib/formatters'
 import { absoluteUrl, articleJsonLd } from '@/lib/seo'
 import { NotFoundContent } from '@/pages/NotFound/NotFoundPage'
-import type { ArticleBlock } from '@/types/content'
+import type { ArticleBlock, RichText as RichTextValue } from '@/types/content'
+
+const plainText = (value: RichTextValue): string =>
+  typeof value === 'string'
+    ? value
+    : value.map((part) => (typeof part === 'string' ? part : part.text)).join('')
 
 const blockText = (block: ArticleBlock): string =>
-  block.type === 'ul' ? block.items.join(' ') : block.text
+  block.type === 'ul' ? block.items.map(plainText).join(' ') : plainText(block.text)
+
+/** Site paths use the router; full web addresses open in a new tab. */
+function TextLink({ href, children }: { href: string; children: ReactNode }) {
+  if (!/^https?:\/\//.test(href)) return <Link to={href}>{children}</Link>
+  return (
+    <a href={href} target="_blank" rel="noopener noreferrer">
+      {children}
+      <span className="sr-only"> (opens in a new tab)</span>
+    </a>
+  )
+}
+
+function RichText({ value }: { value: RichTextValue }) {
+  if (typeof value === 'string') return value
+  return value.map((part, i) => {
+    if (typeof part === 'string') return part
+    const text = part.bold ? (
+      <strong className="font-semibold text-ink">{part.text}</strong>
+    ) : (
+      part.text
+    )
+    return part.href ? (
+      <TextLink key={i} href={part.href}>
+        {text}
+      </TextLink>
+    ) : (
+      <Fragment key={i}>{text}</Fragment>
+    )
+  })
+}
 
 function Block({ block }: { block: ArticleBlock }) {
   switch (block.type) {
@@ -33,13 +69,19 @@ function Block({ block }: { block: ArticleBlock }) {
     case 'ul':
       return (
         <ul>
-          {block.items.map((item) => (
-            <li key={item}>{item}</li>
+          {block.items.map((item, i) => (
+            <li key={i}>
+              <RichText value={item} />
+            </li>
           ))}
         </ul>
       )
     default:
-      return <p>{block.text}</p>
+      return (
+        <p>
+          <RichText value={block.text} />
+        </p>
+      )
   }
 }
 
@@ -123,6 +165,21 @@ export default function ArticlePage() {
             {article.body.map((block, i) => (
               <Block key={i} block={block} />
             ))}
+            {article.sources && (
+              <section className="mt-12 border-t border-line pt-8 text-base">
+                <h2 className="mt-0 text-xl">Sources</h2>
+                <ol className="mt-4 list-decimal pl-6">
+                  {article.sources.map((source) => (
+                    <li key={source.href}>
+                      <TextLink href={source.href}>{source.label}</TextLink>
+                    </li>
+                  ))}
+                </ol>
+              </section>
+            )}
+            {article.note && (
+              <p className="mt-8 border-t border-line pt-6 text-sm text-muted">{article.note}</p>
+            )}
           </div>
           <aside aria-label="Share this article" className="md:order-first">
             <div className="flex gap-2 md:sticky md:top-28 md:flex-col">

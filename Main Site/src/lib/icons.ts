@@ -35,6 +35,8 @@ import {
   Wallet,
   Clock,
   Network,
+  Droplets,
+  Sun,
   type LucideIcon,
 } from 'lucide-react'
 
@@ -79,6 +81,8 @@ export const icons = {
   wallet: Wallet,
   clock: Clock,
   network: Network,
+  droplets: Droplets,
+  sun: Sun,
 } satisfies Record<string, LucideIcon>
 
 export type IconName = keyof typeof icons

@@ -1,6 +1,13 @@
-import { FlaskConical, ListChecks, Pill, Sparkles, Stethoscope } from 'lucide-react'
 import { Link } from 'react-router'
 import { Logo } from '@/components/layout/Logo'
+import {
+  areasMenuHeadings,
+  featureCard,
+  footerLinks,
+  learnMore,
+  mainAreas,
+  plannedLabel,
+} from '@/data/areasMenu'
 import { therapeuticAreas } from '@/data/therapeuticAreas'
 import { icons } from '@/lib/icons'
 
@@ -8,29 +15,6 @@ interface TherapeuticAreasMenuProps {
   /** Called when any link in the menu is clicked, so the header can close it. */
   onNavigate?: () => void
 }
-
-const learnMore = [
-  { label: 'Our science', to: '/science', icon: FlaskConical },
-  { label: 'Pipeline', to: '/pipeline', icon: ListChecks },
-  { label: 'Healthcare professionals', to: '/hcp', icon: Stethoscope },
-]
-
-const mainAreas = [
-  {
-    label: 'Cosmetic',
-    to: '/therapeutic-areas/cosmetic',
-    icon: Sparkles,
-    short: 'Our dermatology skin care range, made in Mawanella.',
-    planned: false,
-  },
-  {
-    label: 'Pharmaceutical',
-    to: '/therapeutic-areas/pharmaceutical',
-    icon: Pill,
-    short: 'Medicines planned for our new plant in Mawanella.',
-    planned: true,
-  },
-]
 
 const blueLink = 'text-[14px] font-medium text-[#2563eb] hover:underline underline-offset-4'
 const columnHeading = 'mb-4 text-[13px] font-normal text-muted'
@@ -44,19 +28,17 @@ export function TherapeuticAreasMenu({ onNavigate }: TherapeuticAreasMenuProps) 
           {/* Feature card */}
           <div className="flex flex-col gap-4 rounded-2xl bg-canvas p-6">
             <Logo onClick={onNavigate} className="min-h-0 [&_img]:h-8" />
-            <p className="text-[13px] leading-snug text-muted">
-              Dermatology-led care, made in Mawanella, Sri Lanka.
-            </p>
+            <p className="text-[13px] leading-snug text-muted">{featureCard.text}</p>
             <div className="flex flex-wrap items-center gap-4">
               <Link
-                to="/therapeutic-areas"
+                to={featureCard.button.to}
                 onClick={onNavigate}
                 className="inline-flex items-center rounded-full bg-[#2563eb] px-5 py-2.5 text-[14px] font-medium text-white transition-colors hover:bg-[#1d4ed8]"
               >
-                Explore all areas
+                {featureCard.button.label}
               </Link>
-              <Link to="/pipeline" onClick={onNavigate} className={blueLink}>
-                View pipeline →
+              <Link to={featureCard.link.to} onClick={onNavigate} className={blueLink}>
+                {featureCard.link.label}
               </Link>
             </div>
             <img
@@ -69,7 +51,7 @@ export function TherapeuticAreasMenu({ onNavigate }: TherapeuticAreasMenuProps) 
 
           {/* Main areas */}
           <div className="min-w-0">
-            <p className={columnHeading}>Main areas</p>
+            <p className={columnHeading}>{areasMenuHeadings.mainAreas}</p>
             <ul className="flex flex-col gap-1">
               {mainAreas.map(({ label, to, icon: Icon, short, planned }) => (
                 <li key={to}>
@@ -90,7 +72,9 @@ export function TherapeuticAreasMenu({ onNavigate }: TherapeuticAreasMenuProps) 
                           {label}
                         </span>
                         {planned && (
-                          <span className="text-[11px] font-medium text-[#2563eb]">Planned</span>
+                          <span className="text-[11px] font-medium text-[#2563eb]">
+                            {plannedLabel}
+                          </span>
                         )}
                       </span>
                       <span className="mt-0.5 text-[12.5px] leading-snug text-muted">{short}</span>
@@ -103,7 +87,7 @@ export function TherapeuticAreasMenu({ onNavigate }: TherapeuticAreasMenuProps) 
 
           {/* Therapeutic areas, one column */}
           <div className="min-w-0">
-            <p className={columnHeading}>Our therapeutic areas</p>
+            <p className={columnHeading}>{areasMenuHeadings.therapeuticAreas}</p>
             <ul className="flex flex-col gap-1">
               {therapeuticAreas.map((area) => {
                 const Icon = icons[area.icon]
@@ -137,7 +121,7 @@ export function TherapeuticAreasMenu({ onNavigate }: TherapeuticAreasMenuProps) 
 
           {/* Learn more */}
           <div className="min-w-0">
-            <p className={columnHeading}>Learn more</p>
+            <p className={columnHeading}>{areasMenuHeadings.learnMore}</p>
             <ul className="flex flex-col gap-1">
               {learnMore.map(({ label, to, icon: Icon }) => (
                 <li key={to}>
@@ -164,11 +148,11 @@ export function TherapeuticAreasMenu({ onNavigate }: TherapeuticAreasMenuProps) 
 
         {/* Bottom row */}
         <div className="mt-8 flex gap-8 border-t border-line pt-5">
-          <Link to="/therapeutic-areas" onClick={onNavigate} className={blueLink}>
-            All therapeutic areas ›
+          <Link to={footerLinks.allAreas.to} onClick={onNavigate} className={blueLink}>
+            {footerLinks.allAreas.label}
           </Link>
-          <Link to="/pipeline" onClick={onNavigate} className={blueLink}>
-            Pipeline ›
+          <Link to={footerLinks.pipeline.to} onClick={onNavigate} className={blueLink}>
+            {footerLinks.pipeline.label}
           </Link>
         </div>
       </div>

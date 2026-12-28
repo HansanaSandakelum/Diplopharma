@@ -20,7 +20,7 @@ export default function AreaDetailPage() {
   const area = getArea(slug)
   if (!area) return <NotFoundContent />
 
-  const programs = pipeline.filter((p) => p.area === area.slug)
+  const programs = pipeline.filter((p) => p.area === area.slug || p.alsoIn?.includes(area.slug))
   const related = insights.filter((i) => i.areas?.includes(area.slug)).slice(0, 2)
   const others = therapeuticAreas.filter((a) => a.slug !== area.slug)
 
@@ -65,13 +65,33 @@ export default function AreaDetailPage() {
             <StaggerItem
               as="li"
               key={topic.title}
-              className="rounded-[var(--radius-card)] border border-line bg-canvas p-6"
+              className="flex flex-col rounded-[var(--radius-card)] border border-line bg-canvas p-6"
             >
-              <span className="font-display text-sm text-brand-700">
-                {String(i + 1).padStart(2, '0')}
-              </span>
+              <div>
+                <span className="font-display text-sm text-brand-700">
+                  {String(i + 1).padStart(2, '0')}
+                </span>
+              </div>
               <h3 className="mt-6 font-sans text-lg font-semibold">{topic.title}</h3>
-              <p className="mt-2 text-[0.9375rem] text-ink-soft">{topic.body}</p>
+              <p className="mt-2 text-[0.9375rem] text-ink-soft">{topic.detail ?? topic.body}</p>
+              {topic.tags && (
+                <ul className="mt-4 flex flex-wrap gap-2">
+                  {topic.tags.map((tag) => (
+                    <li
+                      key={tag}
+                      className="rounded-full border border-line bg-white px-3 py-1 text-xs text-ink-soft"
+                    >
+                      {tag}
+                    </li>
+                  ))}
+                </ul>
+              )}
+              {topic.note && (
+                // The outer padding keeps a gap above the line in the tallest card, where mt-auto is zero.
+                <div className="mt-auto pt-5">
+                  <p className="border-t border-line pt-4 text-sm text-muted">{topic.note}</p>
+                </div>
+              )}
             </StaggerItem>
           ))}
         </Stagger>

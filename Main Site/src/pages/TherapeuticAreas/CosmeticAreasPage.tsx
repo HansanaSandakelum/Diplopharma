@@ -7,7 +7,7 @@ import { Stagger, StaggerItem } from '@/components/motion/Stagger'
 import { CtaPanel } from '@/components/sections/CtaPanel'
 import { IconChip } from '@/components/ui/IconChip'
 import { Media } from '@/components/ui/Media'
-import { therapeuticAreas } from '@/data/therapeuticAreas'
+import { cosmeticCards } from '@/data/cosmetics'
 
 export default function CosmeticAreasPage() {
   return (
@@ -26,7 +26,7 @@ export default function CosmeticAreasPage() {
       <Section variant="surface">
         <h2 className="sr-only">Our therapeutic areas</h2>
         <Stagger as="ul" className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {therapeuticAreas.map((area) => (
+          {cosmeticCards.map((area) => (
             <StaggerItem as="li" key={area.slug}>
               <article className="group relative flex h-full flex-col overflow-hidden rounded-[var(--radius-card)] border border-line bg-white shadow-card transition-[transform,box-shadow] duration-300 ease-out-quint hover:-translate-y-1 hover:shadow-card-hover">
                 <div className="overflow-hidden">
@@ -40,10 +40,7 @@ export default function CosmeticAreasPage() {
                 <div className="flex flex-1 flex-col p-7">
                   <IconChip icon={area.icon} />
                   <h3 className="mt-5 text-h3">
-                    <Link
-                      to={`/therapeutic-areas/${area.slug}`}
-                      className="after:absolute after:inset-0 after:content-['']"
-                    >
+                    <Link to={area.to} className="after:absolute after:inset-0 after:content-['']">
                       {area.title}
                     </Link>
                   </h3>

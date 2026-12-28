@@ -5,14 +5,14 @@ import { useId, useMemo, useState, type ReactNode } from 'react'
 import { Link } from 'react-router'
 import { Badge } from '@/components/ui/Badge'
 import { Input, Select } from '@/components/ui/Field'
-import { phaseIndex, phaseLabel, phases, pipeline } from '@/data/pipeline'
+import { phaseIndex, phases, pipeline } from '@/data/pipeline'
 import { areaTitle, therapeuticAreas } from '@/data/therapeuticAreas'
 import { cn } from '@/lib/cn'
 import { EASE_OUT } from '@/lib/motion'
 import type { Phase, PipelineProgram, TherapeuticAreaSlug } from '@/types/content'
 
-const COLS =
-  'md:grid-cols-[minmax(0,1.6fr)_minmax(0,0.8fr)_minmax(0,1.1fr)_minmax(0,0.9fr)_minmax(0,1.6fr)_40px]'
+export const COLS =
+  'lg:grid-cols-[minmax(0,1.6fr)_minmax(0,0.8fr)_minmax(0,1.1fr)_minmax(0,0.9fr)_minmax(0,1.6fr)_40px]'
 
 /** Several products share a name (e.g. cream and ointment), so rows are told apart by name, form and strength. */
 const rowId = (p: PipelineProgram) => `${p.code} · ${p.modality} · ${p.indication}`
@@ -32,24 +32,36 @@ interface PlayOnMountProps {
   index?: number
 }
 
-function PhaseBar({ phase, playOnMount = false, index = 0 }: { phase: Phase } & PlayOnMountProps) {
-  const idx = phaseIndex(phase)
+interface PhaseBarProps<P extends string> extends PlayOnMountProps {
+  phase: P
+  /** Steps of the bar, in order; the pipeline stages unless given. */
+  steps?: { id: P | Phase; label: string }[]
+}
+
+export function PhaseBar<P extends string = Phase>({
+  phase,
+  steps = phases,
+  playOnMount = false,
+  index = 0,
+}: PhaseBarProps<P>) {
+  const idx = steps.findIndex((s) => s.id === phase)
   const track = (
     // The track watches the viewport; the fill follows through variants, so its own scale never affects detection.
     <motion.span
-      className="relative grid h-2 grid-cols-3 gap-0.5 overflow-hidden rounded-full"
+      className="relative grid h-2 gap-0.5 overflow-hidden rounded-full"
+      style={{ gridTemplateColumns: `repeat(${steps.length}, minmax(0, 1fr))` }}
       aria-hidden="true"
       initial="hidden"
       {...(playOnMount
         ? { animate: 'visible' }
         : { whileInView: 'visible', viewport: { once: false, amount: 0.3 } })}
     >
-      {phases.map((p) => (
-        <span key={p.id} className="bg-brand-100" />
+      {steps.map((s) => (
+        <span key={s.id} className="bg-brand-100" />
       ))}
       <motion.span
         className="absolute inset-y-0 left-0 origin-left rounded-full bg-linear-to-r from-brand-400 to-brand-600"
-        style={{ width: `${((idx + 1) / phases.length) * 100}%`, originX: 0 }}
+        style={{ width: `${((idx + 1) / steps.length) * 100}%`, originX: 0 }}
         variants={barFill}
         custom={playOnMount ? 0.35 + index * 0.05 : 0}
       />
@@ -63,7 +75,9 @@ function PhaseBar({ phase, playOnMount = false, index = 0 }: { phase: Phase } & 
       ) : (
         track
       )}
-      <span className="mt-2 block text-xs font-medium text-brand-700">{phaseLabel(phase)}</span>
+      <span className="mt-2 block text-xs font-medium text-brand-700">
+        {steps[idx]?.label ?? phase}
+      </span>
     </span>
   )
 }
@@ -79,7 +93,7 @@ function Cell({
 }) {
   return (
     <span className={cn('flex flex-col gap-0.5', className)}>
-      <span className="text-xs text-muted md:hidden">{label}</span>
+      <span className="text-xs text-muted lg:hidden">{label}</span>
       <span>{children}</span>
     </span>
   )
@@ -93,22 +107,22 @@ function ProgramRow({
   return (
     <RadixAccordion.Item
       value={rowId(program)}
-      className="border-b border-line bg-white md:bg-transparent"
+      className="border-b border-line bg-white lg:bg-transparent"
     >
       <RadixAccordion.Header asChild>
         <h3 className="font-sans text-base font-normal">
           <RadixAccordion.Trigger
             className={cn(
-              'group grid w-full gap-4 px-5 py-5 text-left transition-colors hover:bg-brand-50 md:items-center md:gap-6 md:px-4',
+              'group grid w-full grid-cols-2 gap-3 px-5 py-4 text-left transition-colors hover:bg-brand-50 lg:items-center lg:gap-6 lg:px-4 lg:py-5',
               COLS,
             )}
           >
-            <span className="flex items-center justify-between md:block">
+            <span className="col-span-2 flex items-center justify-between lg:col-span-1 lg:block">
               <span className="font-display font-medium text-ink">{program.code}</span>
               <ChevronDown
                 aria-hidden="true"
                 strokeWidth={1.5}
-                className="size-5 text-muted transition-transform duration-300 group-data-[state=open]:rotate-180 md:hidden"
+                className="size-5 text-muted transition-transform duration-300 group-data-[state=open]:rotate-180 lg:hidden"
               />
             </span>
             <Cell label="Form" className="text-ink-soft">
@@ -118,12 +132,12 @@ function ProgramRow({
               {program.indication}
             </Cell>
             <Cell label="Area">
-              <Badge>{areaTitle(program.area)}</Badge>
+              <Badge className="max-lg:whitespace-normal">{areaTitle(program.area)}</Badge>
             </Cell>
             <PhaseBar phase={program.phase} playOnMount={playOnMount} index={index} />
             <span
               aria-hidden="true"
-              className="hidden size-9 items-center justify-center rounded-full border border-line bg-white transition-transform duration-300 group-data-[state=open]:rotate-180 md:inline-flex"
+              className="hidden size-9 items-center justify-center rounded-full border border-line bg-white transition-transform duration-300 group-data-[state=open]:rotate-180 lg:inline-flex"
             >
               <ChevronDown strokeWidth={1.5} className="size-4" />
             </span>
@@ -131,11 +145,11 @@ function ProgramRow({
         </h3>
       </RadixAccordion.Header>
       <RadixAccordion.Content className="overflow-hidden data-[state=closed]:animate-accordion-up data-[state=open]:animate-accordion-down">
-        <div className={cn('grid gap-4 px-5 pb-6 md:gap-6 md:px-4', COLS)}>
-          <div className="md:col-span-2 md:col-start-2 lg:col-span-3 lg:col-start-2">
+        <div className={cn('grid gap-4 px-5 pb-6 lg:gap-6 lg:px-4', COLS)}>
+          <div className="lg:col-span-3 lg:col-start-2">
             <p className="text-ink-soft">{program.summary}</p>
           </div>
-          <div className="flex flex-col gap-3 text-sm md:col-span-2 lg:col-span-1">
+          <div className="flex flex-col gap-3 text-sm lg:col-span-1">
             {program.partner && (
               <p>
                 <span className="text-muted">Partner: </span>
@@ -176,13 +190,13 @@ function TableFrame({ children, className }: { children: ReactNode; className?: 
   return (
     <div
       className={cn(
-        'overflow-hidden rounded-card border border-line bg-white md:bg-surface',
+        'overflow-hidden rounded-card border border-line bg-white lg:bg-surface',
         className,
       )}
     >
       <div
         className={cn(
-          'hidden gap-6 border-b border-line bg-canvas px-4 py-3 text-xs font-medium text-muted md:grid',
+          'hidden gap-6 border-b border-line bg-canvas px-4 py-3 text-xs font-medium text-muted lg:grid',
           COLS,
         )}
         aria-hidden="true"
@@ -213,7 +227,7 @@ function CategoryItem({ category, programs }: { category: string; programs: Pipe
           <RadixAccordion.Trigger
             className={cn(
               // Wider than the row by its own padding, so the text and icon stay aligned with the dividers.
-              'group -mx-4 flex w-[calc(100%+2rem)] items-center justify-between gap-6 rounded-full px-4 py-6 text-left font-display text-xl font-semibold text-ink md:-mx-7 md:w-[calc(100%+3.5rem)] md:px-7 md:py-7 md:text-2xl',
+              'group -mx-2 flex w-[calc(100%+1rem)] items-center justify-between gap-6 rounded-full px-3 py-6 text-left font-display text-xl font-semibold text-ink md:-mx-3 md:w-[calc(100%+1.5rem)] md:px-4 md:py-7 md:text-2xl lg:-mx-7 lg:w-[calc(100%+3.5rem)] lg:px-7',
               'transition-[color,background-color,box-shadow,translate] duration-300',
               'motion-safe:hover:-translate-y-px hover:bg-white hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_8px_22px_-10px_rgba(13,27,42,0.22)]',
               'motion-safe:focus-visible:-translate-y-px focus-visible:bg-white focus-visible:shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_8px_22px_-10px_rgba(13,27,42,0.22)]',
@@ -265,7 +279,7 @@ export function PipelineTable({
   const visible = useMemo(() => {
     const q = query.trim().toLowerCase()
     return programs
-      .filter((p) => area === 'all' || p.area === area)
+      .filter((p) => area === 'all' || p.area === area || p.alsoIn?.includes(area))
       .filter((p) => phase === 'all' || p.phase === phase)
       .filter(
         (p) => !q || p.code.toLowerCase().includes(q) || p.indication.toLowerCase().includes(q),

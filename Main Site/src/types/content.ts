@@ -45,6 +45,8 @@ export type TherapeuticAreaSlug =
   | 'digestive-health'
   | 'pain-fever'
   | 'oral-care'
+  | 'nutraceuticals'
+  | 'oral-anti-infectives'
 
 export interface TherapeuticArea {
   slug: TherapeuticAreaSlug
@@ -53,13 +55,15 @@ export interface TherapeuticArea {
   heading: string
   body: string
   overview: string[]
-  subTopics: { title: string; body: string }[]
+  subTopics: { title: string; body: string; detail?: string; tags?: string[]; note?: string }[]
   icon: IconName
   /** % position of the hotspot on the body-map illustration */
   hotspot: { x: number; y: number }
   hotspotLabel: string
   image: ImageRef
   art: ArtName
+  /** Leaves the area out of every list; its own page and product badges still work. */
+  hidden?: boolean
 }
 
 export type Phase = 'development' | 'registration' | 'available'
@@ -70,6 +74,8 @@ export interface PipelineProgram {
   modality: string
   indication: string
   area: TherapeuticAreaSlug
+  /** Other areas whose page also lists this product. */
+  alsoIn?: TherapeuticAreaSlug[]
   category?: string
   phase: Phase
   partner?: string
@@ -90,11 +96,21 @@ export interface Story {
 
 export type InsightCategory = 'Science' | 'Company' | 'Patients' | 'Responsibility' | 'Partnerships'
 
+/** A piece of a paragraph or list item that is bold, a link, or both. */
+export interface InlineText {
+  text: string
+  bold?: boolean
+  href?: string
+}
+
+/** Plain text, or a list of plain and formatted pieces shown one after another. */
+export type RichText = string | (string | InlineText)[]
+
 export type ArticleBlock =
-  | { type: 'p'; text: string }
+  | { type: 'p'; text: RichText }
   | { type: 'h2'; text: string }
   | { type: 'quote'; text: string; cite?: string }
-  | { type: 'ul'; items: string[] }
+  | { type: 'ul'; items: RichText[] }
 
 export interface Insight {
   slug: string
@@ -107,6 +123,10 @@ export interface Insight {
   areas?: TherapeuticAreaSlug[]
   featured?: boolean
   body: ArticleBlock[]
+  /** Numbered list of links after the article. */
+  sources?: { label: string; href: string }[]
+  /** Closing note after the sources, e.g. a medical disclaimer. */
+  note?: string
 }
 
 export interface Faq {

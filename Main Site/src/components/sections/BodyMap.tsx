@@ -145,7 +145,7 @@ export function BodyMap() {
         <Reveal className="order-2 min-w-0 lg:order-1">
           <Tabs.List
             aria-label="Therapeutic areas"
-            className="scrollbar-none -mx-6 flex snap-x gap-2 overflow-x-auto px-6 pb-2 lg:mx-0 lg:flex-col lg:overflow-visible lg:px-0"
+            className="scrollbar-none -mx-4 flex snap-x gap-2 overflow-x-auto px-4 pb-2 lg:mx-0 lg:flex-col lg:overflow-visible lg:px-0"
           >
             {therapeuticAreas.map((area) => {
               const isActive = area.slug === active

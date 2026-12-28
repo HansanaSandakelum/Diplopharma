@@ -65,6 +65,152 @@ export const insights: Insight[] = [
     ],
   },
   {
+    slug: 'skin-whitening-creams-what-to-check',
+    title: 'Skin whitening creams: what to check before you buy',
+    excerpt:
+      'Sri Lankan doctors are seeing more people harmed by whitening creams. Here is what can be hidden inside, and how to choose more safely.',
+    category: 'Patients',
+    date: '2026-12-28',
+    author: 'Diplo Pharma',
+    areas: ['dermatology'],
+    image: {
+      src: '/images/area-dermatology.webp',
+      avif: '/images/area-dermatology.avif',
+      width: 1600,
+      height: 1000,
+      alt: 'Dermatology',
+      hint: 'Dermatology cream image',
+      art: 'cells',
+    },
+    body: [
+      {
+        type: 'p',
+        text: 'Whitening creams are easy to find in shops, salons and online. Some are made responsibly. Others contain ingredients that never appear on the label, and those can harm the skin and the rest of the body.',
+      },
+      { type: 'h2', text: 'Why doctors are concerned' },
+      {
+        type: 'p',
+        text: [
+          'In August 2025, Sri Lanka\'s National Poison Prevention Week took "The Danger of Using Skin Whitening Creams" as its theme. At the media briefing, specialist doctor Deepthi Fernando ',
+          {
+            text: 'reported a rapid increase in patients affected by these creams',
+            href: 'https://www.newswire.lk/2025/08/15/experts-warn-rise-in-health-issues-linked-to-skin-whitening-creams/',
+          },
+          ' and said mercury and steroids are commonly found in creams on the local market.',
+        ],
+      },
+      {
+        type: 'p',
+        text: [
+          'This is not a new problem. In 2018, the Sunday Times reported on tests by the Industrial Technology Institute. ',
+          {
+            text: 'Only 13 of 24 creams were within the mercury limit',
+            href: 'https://www.sundaytimes.lk/180513/news/beauty-and-the-beast-293858.html',
+          },
+          ' of 1 milligram per kilogram. Some imported creams contained up to 25,000 milligrams per kilogram.',
+        ],
+      },
+      { type: 'h2', text: 'What can be hidden inside' },
+      {
+        type: 'p',
+        text: [
+          { text: 'Mercury.', bold: true },
+          ' Mercury blocks the production of melanin, the pigment that gives skin its colour and helps protect it from the sun. It can also be absorbed into the body and affect the kidneys and the nervous system. The World Health Organization says skin lightening products that contain mercury ',
+          {
+            text: 'are hazardous to health and have been banned in many countries',
+            href: 'https://www.who.int/publications/i/item/WHO-CED-PHE-EPE-19.13',
+          },
+          '.',
+        ],
+      },
+      {
+        type: 'p',
+        text: [
+          { text: 'Strong steroids.', bold: true },
+          ' Steroid creams are useful medicines when a doctor prescribes them for a skin condition. Used on the face for weeks or months without advice, they can thin the skin and cause stretch marks.',
+        ],
+      },
+      {
+        type: 'p',
+        text: [
+          { text: 'Hydroquinone.', bold: true },
+          " This ingredient lightens dark patches. It should be used only for a diagnosed condition and under a doctor's supervision.",
+        ],
+      },
+      { type: 'h2', text: 'The risk to your family' },
+      {
+        type: 'p',
+        text: [
+          'Mercury does not stay with the person who uses the cream. The US Food and Drug Administration warns that ',
+          {
+            text: 'families can breathe in mercury vapour or touch it on shared towels and washcloths',
+            href: 'https://www.fda.gov/consumers/consumer-updates/mercury-poisoning-linked-skin-products',
+          },
+          '. Pregnant women, nursing babies and young children are especially vulnerable.',
+        ],
+      },
+      { type: 'h2', text: 'Check before you buy' },
+      {
+        type: 'ul',
+        items: [
+          "Look for a full ingredient list, the manufacturer's name and an address.",
+          'Look for a batch number and an expiry date.',
+          'Do not use a product that lists mercury, mercuric, mercurous chloride, calomel or mercurio.',
+          [
+            'Ask the seller or a pharmacist whether the product is ',
+            {
+              text: 'registered with the National Medicines Regulatory Authority',
+              href: 'https://nmra.gov.lk/pages/cosmetics',
+            },
+            '.',
+          ],
+          'Be careful with creams in unlabelled jars, and with any promise of fairer skin within days.',
+        ],
+      },
+      {
+        type: 'p',
+        text: 'A clean label is not proof that a cream is safe, because harmful ingredients are often left off it.',
+      },
+      { type: 'h2', text: 'If you are already using one' },
+      {
+        type: 'p',
+        text: 'If the label lists mercury, stop using the cream, wash your hands and any skin it has touched, and seal the pack in a plastic bag. Then ask a doctor for advice and take the pack with you. Tell the doctor about any tremor, memory problems, changes in vision or hearing, or numbness in the hands, feet or around the mouth.',
+      },
+      {
+        type: 'p',
+        text: 'If you think the cream contains a steroid and you have used it for a long time, speak to a doctor about how to stop. The skin can flare after a strong steroid is stopped.',
+      },
+      { type: 'h2', text: 'Dark patches need a diagnosis' },
+      {
+        type: 'p',
+        text: 'New dark patches have many causes, and the right treatment depends on the cause. A doctor can tell you what you are dealing with before you spend money on a cream. Daily sun protection helps in most cases. Healthy skin does not need to be fairer skin.',
+      },
+    ],
+    sources: [
+      {
+        label: 'Experts warn rise in health issues linked to skin whitening creams, Newswire, 2025',
+        href: 'https://www.newswire.lk/2025/08/15/experts-warn-rise-in-health-issues-linked-to-skin-whitening-creams/',
+      },
+      {
+        label: 'Beauty and the beast, Sunday Times, 2018',
+        href: 'https://www.sundaytimes.lk/180513/news/beauty-and-the-beast-293858.html',
+      },
+      {
+        label: 'Mercury in skin lightening products, World Health Organization',
+        href: 'https://www.who.int/publications/i/item/WHO-CED-PHE-EPE-19.13',
+      },
+      {
+        label: 'Mercury poisoning linked to skin products, US Food and Drug Administration',
+        href: 'https://www.fda.gov/consumers/consumer-updates/mercury-poisoning-linked-skin-products',
+      },
+      {
+        label: 'Cosmetics, National Medicines Regulatory Authority',
+        href: 'https://nmra.gov.lk/pages/cosmetics',
+      },
+    ],
+    note: 'This information is for general education and does not replace advice from your doctor or pharmacist.',
+  },
+  {
     slug: 'ai-in-early-discovery',
     title: 'Where AI is genuinely helping early drug discovery',
     excerpt:
