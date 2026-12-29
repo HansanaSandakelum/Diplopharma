@@ -1,12 +1,14 @@
 import type { LucideIcon } from 'lucide-react'
 import { Link } from 'react-router'
 import { Logo } from '@/components/layout/Logo'
+import { plannedLabel } from '@/data/areasMenu'
 import {
   countLabel,
   featureCard,
   footerLinks,
   headings,
   pipelineAreas,
+  pipelineMainAreas,
   stages,
 } from '@/data/pipelineMenu'
 import { icons } from '@/lib/icons'
@@ -19,18 +21,17 @@ interface PipelineMenuProps {
 const blueLink = 'text-[14px] font-medium text-[#2563eb] hover:underline underline-offset-4'
 const columnHeading = 'mb-4 text-[13px] font-normal text-muted'
 
-const half = Math.ceil(pipelineAreas.length / 2)
-const areaColumns = [pipelineAreas.slice(0, half), pipelineAreas.slice(half)]
-
 interface MenuItemProps {
   to: string
   icon: LucideIcon
   title: string
   line: string
+  /** Small blue label after the title */
+  badge?: string
   onNavigate?: () => void
 }
 
-function MenuItem({ to, icon: Icon, title, line, onNavigate }: MenuItemProps) {
+function MenuItem({ to, icon: Icon, title, line, badge, onNavigate }: MenuItemProps) {
   return (
     <li>
       <Link to={to} onClick={onNavigate} className="group flex gap-3 rounded-lg px-2 py-2.5 -mx-2">
@@ -41,8 +42,11 @@ function MenuItem({ to, icon: Icon, title, line, onNavigate }: MenuItemProps) {
           aria-hidden="true"
         />
         <span className="flex flex-col">
-          <span className="text-[15px] font-normal text-ink transition-colors group-hover:text-[#2563eb]">
-            {title}
+          <span className="flex items-baseline gap-2">
+            <span className="text-[15px] font-normal text-ink transition-colors group-hover:text-[#2563eb]">
+              {title}
+            </span>
+            {badge && <span className="text-[11px] font-medium text-[#2563eb]">{badge}</span>}
           </span>
           <span className="mt-0.5 text-[12.5px] leading-snug text-muted">{line}</span>
         </span>
@@ -81,31 +85,40 @@ export function PipelineMenu({ onNavigate }: PipelineMenuProps) {
             />
           </div>
 
-          {/* Therapeutic areas, split over two columns under one heading */}
-          {areaColumns.map((areas, i) => (
-            <div key={i} className="min-w-0">
-              {i === 0 ? (
-                <p className={columnHeading}>{headings.areas}</p>
-              ) : (
-                // Empty line the height of the heading, so both columns start level.
-                <p aria-hidden="true" className={columnHeading}>
-                  &nbsp;
-                </p>
-              )}
-              <ul aria-label={headings.areas} className="flex flex-col gap-1">
-                {areas.map(({ slug, title, icon, to, count }) => (
-                  <MenuItem
-                    key={slug}
-                    to={to}
-                    icon={icons[icon]}
-                    title={title}
-                    line={countLabel(count)}
-                    onNavigate={onNavigate}
-                  />
-                ))}
-              </ul>
-            </div>
-          ))}
+          {/* Main areas */}
+          <div className="min-w-0">
+            <p className={columnHeading}>{headings.mainAreas}</p>
+            <ul className="flex flex-col gap-1">
+              {pipelineMainAreas.map(({ label, to, icon, short, planned }) => (
+                <MenuItem
+                  key={to}
+                  to={to}
+                  icon={icon}
+                  title={label}
+                  line={short}
+                  badge={planned ? plannedLabel : undefined}
+                  onNavigate={onNavigate}
+                />
+              ))}
+            </ul>
+          </div>
+
+          {/* Pharmaceutical areas */}
+          <div className="min-w-0">
+            <p className={columnHeading}>{headings.areas}</p>
+            <ul className="flex flex-col gap-1">
+              {pipelineAreas.map(({ slug, title, icon, to, count }) => (
+                <MenuItem
+                  key={slug}
+                  to={to}
+                  icon={icons[icon]}
+                  title={title}
+                  line={countLabel(count)}
+                  onNavigate={onNavigate}
+                />
+              ))}
+            </ul>
+          </div>
 
           {/* Stages */}
           <div className="min-w-0">

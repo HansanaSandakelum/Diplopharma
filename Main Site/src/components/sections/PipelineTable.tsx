@@ -2,7 +2,7 @@ import * as RadixAccordion from '@radix-ui/react-accordion'
 import { motion, PresenceContext } from 'motion/react'
 import { ArrowRight, ChevronDown, Plus, Search, X } from 'lucide-react'
 import { useId, useMemo, useState, type ReactNode } from 'react'
-import { Link } from 'react-router'
+import { Link, useSearchParams } from 'react-router'
 import { Badge } from '@/components/ui/Badge'
 import { Input, Select } from '@/components/ui/Field'
 import { phaseIndex, phases, pipeline } from '@/data/pipeline'
@@ -272,9 +272,39 @@ export function PipelineTable({
   grouped = false,
 }: PipelineTableProps) {
   const id = useId()
-  const [area, setArea] = useState<TherapeuticAreaSlug | 'all'>('all')
-  const [phase, setPhase] = useState<Phase | 'all'>('all')
+  // Area and stage live in the URL, so menu links can open the table already filtered.
+  // Without the filter bar the URL is ignored.
+  const [params, setParams] = useSearchParams()
+  const areaParam = filters ? params.get('area') : null
+  const stageParam = filters ? params.get('stage') : null
+  const area: TherapeuticAreaSlug | 'all' =
+    therapeuticAreas.find((a) => a.slug === areaParam)?.slug ?? 'all'
+  const phase: Phase | 'all' = phases.find((p) => p.id === stageParam)?.id ?? 'all'
   const [query, setQuery] = useState('')
+
+  const setFilter = (name: 'area' | 'stage', value: string) =>
+    setParams(
+      (prev) => {
+        const next = new URLSearchParams(prev)
+        if (value === 'all') next.delete(name)
+        else next.set(name, value)
+        return next
+      },
+      { replace: true },
+    )
+
+  const reset = () => {
+    setParams(
+      (prev) => {
+        const next = new URLSearchParams(prev)
+        next.delete('area')
+        next.delete('stage')
+        return next
+      },
+      { replace: true },
+    )
+    setQuery('')
+  }
 
   const visible = useMemo(() => {
     const q = query.trim().toLowerCase()
@@ -310,7 +340,7 @@ export function PipelineTable({
             <Select
               id={`${id}-area`}
               value={area}
-              onChange={(e) => setArea(e.target.value as TherapeuticAreaSlug | 'all')}
+              onChange={(e) => setFilter('area', e.target.value)}
             >
               <option value="all">All areas</option>
               {therapeuticAreas.map((a) => (
@@ -327,7 +357,7 @@ export function PipelineTable({
             <Select
               id={`${id}-phase`}
               value={phase}
-              onChange={(e) => setPhase(e.target.value as Phase | 'all')}
+              onChange={(e) => setFilter('stage', e.target.value)}
             >
               <option value="all">All stages</option>
               {phases.map((p) => (
@@ -359,11 +389,7 @@ export function PipelineTable({
           </div>
           <button
             type="button"
-            onClick={() => {
-              setArea('all')
-              setPhase('all')
-              setQuery('')
-            }}
+            onClick={reset}
             disabled={!filtered}
             className="inline-flex min-h-12 items-center justify-center gap-1.5 rounded-[10px] px-4 text-sm font-medium text-ink-soft transition-colors hover:bg-brand-50 hover:text-ink disabled:opacity-40"
           >

@@ -19,8 +19,8 @@ export default function CosmeticAreasPage() {
       />
       <PageHero
         eyebrow="Cosmetic & Personal Care"
-        title={'Focused on the health\nchallenges that matter most.'}
-        body="We concentrate our science where unmet need is greatest and where deep biological insight can change what is possible for patients."
+        title={'Everyday care for\nhealthy-looking skin.'}
+        body="From daily moisturisers to sun care and baby care, our range is made in our own cosmetics unit in Mawanella, certified to ISO 9001:2015 and cosmetic GMP (ISO 22716)."
         art="molecule"
       />
       <Section variant="surface">

@@ -108,7 +108,7 @@ export default function AreaDetailPage() {
               </Button>
             }
           />
-          <Reveal className="mt-10">
+          <Reveal className="mt-10" amount={0.01}>
             <PipelineTable programs={programs} filters={false} grouped />
           </Reveal>
           <p className="mt-6 max-w-3xl text-sm text-muted">

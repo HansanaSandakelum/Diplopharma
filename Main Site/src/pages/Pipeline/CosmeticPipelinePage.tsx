@@ -7,18 +7,17 @@ import { SplitHeading } from '@/components/motion/SplitHeading'
 import { CosmeticProductTable } from '@/components/sections/CosmeticProductTable'
 import { CtaPanel } from '@/components/sections/CtaPanel'
 import { PipelineSwitch } from '@/components/sections/PipelineSwitch'
-import { cosmeticGroups } from '@/data/cosmetics'
+import { cosmeticGroups, cosmeticProducts } from '@/data/cosmetics'
 
 /** Only groups that have products. A new group appears here once it has some. */
 const groups = cosmeticGroups.flatMap((group) =>
   'products' in group && group.products.length > 0 ? [group] : [],
 )
-const products = groups.flatMap((group) => group.products)
 
 const stats = [
-  { label: 'Products', value: products.length },
+  { label: 'Products', value: cosmeticProducts.length },
   { label: 'Skin need groups', value: groups.length },
-  { label: 'Available now', value: products.filter((p) => p.phase === 'available').length },
+  { label: 'Available now', value: cosmeticProducts.filter((p) => p.phase === 'available').length },
 ]
 
 export default function CosmeticPipelinePage() {

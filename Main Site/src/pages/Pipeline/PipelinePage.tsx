@@ -39,9 +39,9 @@ export default function PipelinePage() {
 
       <PipelineSwitch />
 
-      <Section variant="surface" className="pt-16 md:pt-20">
+      <Section id="products" variant="surface" className="scroll-mt-28 pt-16 md:pt-20">
         <h2 className="sr-only">Pipeline programs</h2>
-        <Reveal>
+        <Reveal amount={0.01}>
           <PipelineTable />
         </Reveal>
         <p className="mt-8 max-w-3xl text-sm text-muted">

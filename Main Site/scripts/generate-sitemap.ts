@@ -6,6 +6,7 @@
  */
 import { readFileSync, writeFileSync, existsSync } from 'node:fs'
 import { resolve } from 'node:path'
+import { cosmeticGroups } from '../src/data/cosmetics'
 import { insights } from '../src/data/insights'
 import { jobs } from '../src/data/jobs'
 import { therapeuticAreas } from '../src/data/therapeuticAreas'
@@ -33,6 +34,7 @@ const staticRoutes: Entry[] = [
   { path: '/therapeutic-areas/cosmetic', priority: 0.8 },
   { path: '/therapeutic-areas/pharmaceutical', priority: 0.8 },
   { path: '/pipeline', priority: 0.9 },
+  { path: '/pipeline/cosmetic', priority: 0.8 },
   { path: '/about', priority: 0.8 },
   { path: '/responsibility', priority: 0.7 },
   { path: '/careers', priority: 0.7 },
@@ -49,6 +51,10 @@ const staticRoutes: Entry[] = [
 const entries: Entry[] = [
   ...staticRoutes,
   ...therapeuticAreas.map((a) => ({ path: `/therapeutic-areas/${a.slug}`, priority: 0.8 })),
+  // Only groups with page content; the others have no page yet.
+  ...cosmeticGroups
+    .filter((g) => 'overview' in g)
+    .map((g) => ({ path: `/therapeutic-areas/cosmetic/${g.slug}`, priority: 0.7 })),
   ...insights.map((i) => ({ path: `/news/${i.slug}`, lastmod: i.date, priority: 0.6 })),
   ...jobs.map((j) => ({ path: `/careers/${j.slug}`, lastmod: j.posted, priority: 0.5 })),
 ]

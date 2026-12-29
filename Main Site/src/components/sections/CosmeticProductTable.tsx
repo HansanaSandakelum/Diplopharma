@@ -126,7 +126,7 @@ function TableFrame({ children }: { children: ReactNode }) {
         <span>Form</span>
         <span>Strength &amp; pack</span>
         <span>Area</span>
-        <span className="grid grid-cols-4 items-end gap-0.5">
+        <span className="grid grid-cols-3 items-end gap-0.5">
           {cosmeticPhases.map((p) => (
             <span key={p.id} title={p.label}>
               {p.short}
