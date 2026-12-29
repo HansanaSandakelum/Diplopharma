@@ -45,6 +45,10 @@ export const router = createBrowserRouter([
         lazy: page(() => import('@/pages/TherapeuticAreas/AreaDetailPage')),
       },
       { path: 'pipeline', lazy: page(() => import('@/pages/Pipeline/PipelinePage')) },
+      {
+        path: 'pipeline/cosmetic',
+        lazy: page(() => import('@/pages/Pipeline/CosmeticPipelinePage')),
+      },
       { path: 'about', lazy: page(() => import('@/pages/About/AboutPage')) },
       {
         path: 'responsibility',

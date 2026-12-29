@@ -4,6 +4,7 @@ import { Seo } from '@/components/layout/Seo'
 import { CountUp } from '@/components/motion/CountUp'
 import { Reveal } from '@/components/motion/Reveal'
 import { CtaPanel } from '@/components/sections/CtaPanel'
+import { PipelineSwitch } from '@/components/sections/PipelineSwitch'
 import { PipelineTable } from '@/components/sections/PipelineTable'
 import { disclaimers } from '@/data/site'
 import { pipelineStats } from '@/data/stats'
@@ -35,6 +36,8 @@ export default function PipelinePage() {
           </dl>
         </div>
       </PageHero>
+
+      <PipelineSwitch />
 
       <Section variant="surface" className="pt-16 md:pt-20">
         <h2 className="sr-only">Pipeline programs</h2>

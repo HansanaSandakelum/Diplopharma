@@ -64,7 +64,7 @@ export const whoWeAre = {
     alt: 'Glass ampoules moving through an automated pharmaceutical filling line',
     hint: 'Who we are — manufacturing line',
     art: 'petri',
-  },
+  } satisfies ImageRef,
 }
 
 export const values: { icon: IconName; title: string; body: string }[] = [
