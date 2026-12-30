@@ -16,7 +16,7 @@ export default function SciencePage() {
     <>
       <Seo
         title="Science & Research"
-        description="How Diplopharma turns an understanding of disease biology into new medicines: our research platform, therapeutic focus and the path from question to medicine."
+        description="How Diplo Pharma International turns an understanding of disease biology into new medicines: our research platform, therapeutic focus and the path from question to medicine."
         path="/science"
       />
       <ScienceHero />

@@ -1,6 +1,7 @@
 import { ArrowUpRight, ShieldAlert } from 'lucide-react'
 import { lazy, Suspense } from 'react'
 import { Link } from 'react-router'
+import { KeepEnglish } from '@/components/ui/KeepEnglish'
 import { disclaimers, footerNav, legalNav, site, socialLinks } from '@/data/site'
 import { openCookieSettings } from '@/lib/consent'
 import { Container } from './Container'
@@ -21,7 +22,9 @@ export function Footer() {
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <Logo />
-            <p className="mt-6 max-w-sm text-ink-soft">{site.description}</p>
+            <p className="mt-6 max-w-sm text-ink-soft">
+              <KeepEnglish text={site.description} />
+            </p>
             <div className="mt-8 max-w-md">
               <h2 id="newsletter-heading" className="font-sans text-base font-medium">
                 Stay up to date
@@ -46,7 +49,10 @@ export function Footer() {
                   {group.links.map((link) => (
                     <li key={link.to}>
                       <Link to={link.to} className={linkClass}>
-                        {link.label}
+                        {/* One flex item, so the words around the name stay together. */}
+                        <span>
+                          <KeepEnglish text={link.label} />
+                        </span>
                       </Link>
                     </li>
                   ))}
@@ -88,7 +94,7 @@ export function Footer() {
 
         <div className="mt-10 flex flex-col gap-4 border-t border-line pt-8 text-sm text-muted md:flex-row md:items-center md:justify-between">
           <p>
-            © {new Date().getFullYear()} {site.name}. All rights reserved.
+            © {new Date().getFullYear()} <KeepEnglish text={site.legalName} />. All rights reserved.
           </p>
           <ul className="flex flex-wrap items-center gap-x-6 gap-y-1">
             {legalNav

@@ -12,6 +12,7 @@ import { Timeline } from '@/components/sections/Timeline'
 import { Badge } from '@/components/ui/Badge'
 import { Dialog } from '@/components/ui/Dialog'
 import { IconChip } from '@/components/ui/IconChip'
+import { KeepEnglish } from '@/components/ui/KeepEnglish'
 import { Media } from '@/components/ui/Media'
 import { aboutHero, aboutValues, certifications, diploValues, missionVision } from '@/data/about'
 import { leadership } from '@/data/leadership'
@@ -145,7 +146,7 @@ export default function AboutPage() {
 
       {/* Leadership */}
       <Section variant="surface" id="leadership">
-        <SectionHeader eyebrow="Leadership" title="The team guiding Diplopharma." />
+        <SectionHeader eyebrow="Leadership" title="The team guiding Diplo Pharma International." />
         {/* One grid per group, in the order of the profiles document */}
         {leaderGroups.map((group) => (
           <div key={group.id} className="mt-14">
@@ -197,7 +198,7 @@ export default function AboutPage() {
               {/* Opening statement, or the experience line for a profile */}
               {(leader.quote || leader.tagline) && (
                 <blockquote className="border-l-4 border-brand-500 pl-5 text-lg leading-relaxed text-brand-700 italic">
-                  {leader.quote ?? leader.tagline}
+                  <KeepEnglish text={leader.quote ?? leader.tagline ?? ''} />
                 </blockquote>
               )}
               <div className="grid gap-6 sm:grid-cols-[180px_1fr]">
@@ -208,7 +209,9 @@ export default function AboutPage() {
                 />
                 <div className="space-y-4 text-ink-soft">
                   {leader.bio.map((p) => (
-                    <p key={p}>{p}</p>
+                    <p key={p}>
+                      <KeepEnglish text={p} />
+                    </p>
                   ))}
                   {/* Sign-off (full message only) */}
                   {leader.company && (
@@ -217,7 +220,9 @@ export default function AboutPage() {
                       <span className="block text-sm font-medium text-brand-600">
                         {leader.role}
                       </span>
-                      <span className="block text-sm">{leader.company}</span>
+                      <span className="block text-sm">
+                        <KeepEnglish text={leader.company} />
+                      </span>
                     </p>
                   )}
                   {/* Profile extras: positions, expertise, education */}
@@ -227,7 +232,9 @@ export default function AboutPage() {
                       <ul className="mt-2 space-y-1">
                         {leader.positions.map((pos) => (
                           <li key={pos.company}>
-                            <span className="font-medium text-ink">{pos.company}</span>
+                            <span className="font-medium text-ink">
+                              <KeepEnglish text={pos.company} />
+                            </span>
                             <span className="text-sm"> — {pos.detail}</span>
                           </li>
                         ))}
@@ -269,7 +276,7 @@ export default function AboutPage() {
       {/* Locations */}
       <Section variant="canvas" id="locations">
         <SectionHeader eyebrow="Locations" title="Where we research, make and serve." />
-        <Stagger as="ul" className="mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+        <Stagger as="ul" className="mt-14 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
           {offices.map((office) => (
             <StaggerItem
               as="li"
@@ -277,7 +284,9 @@ export default function AboutPage() {
               className="flex flex-col rounded-[var(--radius-card)] border border-line bg-white p-6"
             >
               <Badge className="self-start">{office.kind}</Badge>
-              <h3 className="mt-5 font-sans text-lg font-semibold">{office.name}</h3>
+              <h3 className="mt-5 font-sans text-lg font-semibold">
+                <KeepEnglish text={office.name} />
+              </h3>
               <address className="mt-3 flex gap-2 text-sm text-ink-soft not-italic">
                 <MapPin
                   aria-hidden="true"
@@ -292,12 +301,32 @@ export default function AboutPage() {
                   ))}
                 </span>
               </address>
+              {office.landline && (
+                <a
+                  href={`tel:${office.landline.replace(/\s/g, '')}`}
+                  className="mt-3 flex min-h-11 items-center gap-2 text-sm text-ink-soft hover:text-ink"
+                >
+                  <Phone
+                    aria-hidden="true"
+                    strokeWidth={1.5}
+                    className="size-4 shrink-0 text-brand-600"
+                  />
+                  {office.landline}
+                </a>
+              )}
               {office.phone && (
                 <a
                   href={`tel:${office.phone.replace(/\s/g, '')}`}
-                  className="mt-3 flex min-h-11 items-center gap-2 text-sm text-ink-soft hover:text-ink"
+                  className={cn(
+                    'flex min-h-11 items-center gap-2 text-sm text-ink-soft hover:text-ink',
+                    !office.landline && 'mt-3',
+                  )}
                 >
-                  <Phone aria-hidden="true" strokeWidth={1.5} className="size-4 text-brand-600" />
+                  <Phone
+                    aria-hidden="true"
+                    strokeWidth={1.5}
+                    className="size-4 shrink-0 text-brand-600"
+                  />
                   {office.phone}
                 </a>
               )}
@@ -306,8 +335,12 @@ export default function AboutPage() {
                   href={`mailto:${office.email}`}
                   className="flex min-h-11 items-center gap-2 text-sm text-ink-soft hover:text-ink"
                 >
-                  <Mail aria-hidden="true" strokeWidth={1.5} className="size-4 text-brand-600" />
-                  {office.email}
+                  <Mail
+                    aria-hidden="true"
+                    strokeWidth={1.5}
+                    className="size-4 shrink-0 text-brand-600"
+                  />
+                  <span className="min-w-0 wrap-anywhere">{office.email}</span>
                 </a>
               )}
             </StaggerItem>

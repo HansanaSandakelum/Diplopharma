@@ -10,7 +10,7 @@ export const aboutHero = {
     src: '/images/about-hero.webp',
     width: 1600,
     height: 900,
-    alt: 'Exterior of the Diplopharma facility surrounded by trees',
+    alt: 'Exterior of the Diplo Pharma International facility surrounded by trees',
     hint: 'About hero — company building',
     art: 'sphere',
   } satisfies ImageRef,

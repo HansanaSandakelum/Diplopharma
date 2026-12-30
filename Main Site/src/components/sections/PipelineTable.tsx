@@ -5,6 +5,7 @@ import { useId, useMemo, useState, type ReactNode } from 'react'
 import { Link, useSearchParams } from 'react-router'
 import { Badge } from '@/components/ui/Badge'
 import { Input, Select } from '@/components/ui/Field'
+import { KeepEnglish } from '@/components/ui/KeepEnglish'
 import { phaseIndex, phases, pipeline } from '@/data/pipeline'
 import { areaTitle, therapeuticAreas } from '@/data/therapeuticAreas'
 import { cn } from '@/lib/cn'
@@ -118,7 +119,9 @@ function ProgramRow({
             )}
           >
             <span className="col-span-2 flex items-center justify-between lg:col-span-1 lg:block">
-              <span className="font-display font-medium text-ink">{program.code}</span>
+              <span translate="no" className="notranslate font-display font-medium text-ink">
+                {program.code}
+              </span>
               <ChevronDown
                 aria-hidden="true"
                 strokeWidth={1.5}
@@ -129,7 +132,9 @@ function ProgramRow({
               {program.modality}
             </Cell>
             <Cell label="Strength & pack" className="text-ink">
-              {program.indication}
+              <span translate="no" className="notranslate">
+                {program.indication}
+              </span>
             </Cell>
             <Cell label="Area">
               <Badge className="max-lg:whitespace-normal">{areaTitle(program.area)}</Badge>
@@ -147,7 +152,9 @@ function ProgramRow({
       <RadixAccordion.Content className="overflow-hidden data-[state=closed]:animate-accordion-up data-[state=open]:animate-accordion-down">
         <div className={cn('grid gap-4 px-5 pb-6 lg:gap-6 lg:px-4', COLS)}>
           <div className="lg:col-span-3 lg:col-start-2">
-            <p className="text-ink-soft">{program.summary}</p>
+            <p className="text-ink-soft">
+              <KeepEnglish text={program.summary} />
+            </p>
           </div>
           <div className="flex flex-col gap-3 text-sm lg:col-span-1">
             {program.partner && (

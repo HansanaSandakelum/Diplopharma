@@ -2,6 +2,7 @@ import { Container } from '@/components/layout/Container'
 import { Seo } from '@/components/layout/Seo'
 import { SplitHeading } from '@/components/motion/SplitHeading'
 import { Eyebrow } from '@/components/ui/Eyebrow'
+import { KeepEnglish } from '@/components/ui/KeepEnglish'
 import { getLegalDoc } from '@/data/legal'
 import { openCookieSettings } from '@/lib/consent'
 import type { LegalDoc } from '@/types/content'
@@ -21,13 +22,15 @@ export function LegalPage({ slug }: { slug: LegalDoc['slug'] }) {
       <section className="bg-surface py-16 md:py-20">
         <Container className="max-w-4xl">
           <div className="prose-dp text-lg text-ink-soft">
-            <p className="text-xl text-ink">{doc.intro}</p>
+            <p className="text-xl text-ink">
+              <KeepEnglish text={doc.intro} />
+            </p>
             {doc.sections.map((section) => (
               <div key={section.heading}>
                 <h2>{section.heading}</h2>
                 {section.body.map((p) => (
                   <p key={p} className="mt-4">
-                    {p}
+                    <KeepEnglish text={p} />
                   </p>
                 ))}
               </div>

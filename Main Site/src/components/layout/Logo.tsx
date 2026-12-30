@@ -53,11 +53,11 @@ export function Logo({ className, onClick }: LogoProps) {
       to="/"
       onClick={onClick}
       className={cn('inline-flex min-h-11 items-center', className)}
-      aria-label="Diplopharma — home"
+      aria-label="Diplo Pharma International — home"
     >
       <img
         src="/diplo-logo.svg"
-        alt="Diplopharma"
+        alt="Diplo Pharma International"
         className="h-11 w-auto max-w-45 object-contain"
       />
     </Link>

@@ -9,6 +9,7 @@ import { CtaPanel } from '@/components/sections/CtaPanel'
 import { CosmeticProductTable } from '@/components/sections/CosmeticProductTable'
 import { InsightsGrid } from '@/components/sections/InsightsGrid'
 import { Button } from '@/components/ui/Button'
+import { KeepEnglish } from '@/components/ui/KeepEnglish'
 import { cosmeticCards, getCosmeticPage } from '@/data/cosmetics'
 import { insights } from '@/data/insights'
 import { NotFoundContent } from '@/pages/NotFound/NotFoundPage'
@@ -32,7 +33,7 @@ export default function CosmeticDetailPage() {
       <PageHero
         eyebrow={`Cosmetic & Personal Care · ${group.title}`}
         title={group.heading}
-        body={group.body}
+        body={<KeepEnglish text={group.body} />}
         art={group.art}
         actions={
           <Button to="/therapeutic-areas/cosmetic" variant="secondary">
@@ -54,7 +55,9 @@ export default function CosmeticDetailPage() {
           </div>
           <Reveal className="space-y-5 text-lg text-ink-soft lg:col-span-7 lg:pt-12">
             {group.overview.map((p) => (
-              <p key={p}>{p}</p>
+              <p key={p}>
+                <KeepEnglish text={p} />
+              </p>
             ))}
           </Reveal>
         </div>
@@ -70,8 +73,12 @@ export default function CosmeticDetailPage() {
                   {String(i + 1).padStart(2, '0')}
                 </span>
               </div>
-              <h3 className="mt-6 font-sans text-lg font-semibold">{topic.title}</h3>
-              <p className="mt-2 text-[0.9375rem] text-ink-soft">{topic.detail}</p>
+              <h3 className="mt-6 font-sans text-lg font-semibold">
+                <KeepEnglish text={topic.title} />
+              </h3>
+              <p className="mt-2 text-[0.9375rem] text-ink-soft">
+                <KeepEnglish text={topic.detail} />
+              </p>
               {topic.tags && (
                 <ul className="mt-4 flex flex-wrap gap-2">
                   {topic.tags.map((tag) => (
@@ -79,7 +86,7 @@ export default function CosmeticDetailPage() {
                       key={tag}
                       className="rounded-full border border-line bg-white px-3 py-1 text-xs text-ink-soft"
                     >
-                      {tag}
+                      <KeepEnglish text={tag} />
                     </li>
                   ))}
                 </ul>
@@ -87,7 +94,9 @@ export default function CosmeticDetailPage() {
               {topic.note && (
                 // The outer padding keeps a gap above the line in the tallest card, where mt-auto is zero.
                 <div className="mt-auto pt-5">
-                  <p className="border-t border-line pt-4 text-sm text-muted">{topic.note}</p>
+                  <p className="border-t border-line pt-4 text-sm text-muted">
+                    <KeepEnglish text={topic.note} />
+                  </p>
                 </div>
               )}
             </StaggerItem>

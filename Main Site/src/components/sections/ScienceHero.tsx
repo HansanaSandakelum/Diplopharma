@@ -3,6 +3,7 @@ import { ArrowDown } from 'lucide-react'
 import { useRef } from 'react'
 import { Container } from '@/components/layout/Container'
 import { MegaWord } from '@/components/motion/MegaWord'
+import { KeepEnglish } from '@/components/ui/KeepEnglish'
 import { scienceHero } from '@/data/science'
 import { useReducedMotion } from '@/hooks/useReducedMotion'
 import { EASE_OUT } from '@/lib/motion'
@@ -62,7 +63,7 @@ export function ScienceHero() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, ease: EASE_OUT, delay: 0.3 }}
             >
-              {scienceHero.kicker}
+              <KeepEnglish text={scienceHero.kicker} />
             </motion.p>
             <MegaWord text="Science" immediate delay={0.4} className="text-mega text-white" />
           </motion.div>

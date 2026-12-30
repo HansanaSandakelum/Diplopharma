@@ -3,14 +3,15 @@ import type { NavItem, Office } from '@/types/content'
 // TODO: confirm all company facts in this file with Diplopharma.
 
 export const site = {
-  name: 'Diplopharma',
+  name: 'Diplo Pharma International',
   tagline: 'Advancing medicine. Improving lives.',
   description:
-    'Diplopharma is a research-driven pharmaceutical company turning scientific discovery into meaningful care for patients around the world.',
-  legalName: 'Diplopharma [LEGAL ENTITY]', // TODO: confirm legal entity name
+    'Diplo Pharma International is a research-driven pharmaceutical company turning scientific discovery into meaningful care for patients around the world.',
+  legalName: 'Diplo Pharma International (Pvt) Ltd',
   foundingYear: '[YEAR]', // TODO: confirm founding year
-  email: 'hello@diplopharma.com', // TODO: confirm
-  phone: '+00 000 000 0000', // TODO: confirm
+  email: 'info@diplopharma.com',
+  landline: '+94 35 223 4662',
+  phone: '+94 777 81 6662',
   careersAtsUrl: 'https://careers.diplopharma.com', // TODO: real ATS URL
   codeOfConductUrl: '/documents/code-of-conduct.pdf', // TODO: real PDF
   logoPath: '/diplo-logo.svg',
@@ -65,7 +66,7 @@ export const footerNav: { title: string; links: NavItem[] }[] = [
   {
     title: 'Careers',
     links: [
-      { label: 'Life at Diplopharma', to: '/careers' },
+      { label: 'Life at Diplo Pharma International', to: '/careers' },
       { label: 'Open roles', to: '/careers#roles' },
     ],
   },
@@ -73,6 +74,7 @@ export const footerNav: { title: string; links: NavItem[] }[] = [
 
 // TODO: replace with real profiles
 export const socialLinks: { label: string; href: string }[] = [
+  { label: 'Facebook', href: 'https://www.facebook.com/diplopharmainternational' },
   { label: 'LinkedIn', href: 'https://www.linkedin.com/company/diplopharma' },
   { label: 'X (Twitter)', href: 'https://x.com/diplopharma' },
   { label: 'YouTube', href: 'https://www.youtube.com/@diplopharma' },
@@ -97,11 +99,12 @@ export const disclaimers = {
 // TODO: confirm all office details
 export const offices: Office[] = [
   {
-    name: 'Global Headquarters',
+    name: 'Diplo Pharma International (Pvt) Ltd',
     kind: 'Headquarters',
-    address: ['[Street address]', '[City, Postcode]', '[Country]'],
-    phone: '+00 000 000 0000',
-    email: 'hello@diplopharma.com',
+    address: ['Siyambalapitiya', 'Mawanella 71500', 'Sri Lanka'],
+    landline: '+94 35 223 4662',
+    phone: '+94 777 81 6662',
+    email: 'info@diplopharma.com',
     coords: [51.5072, -0.1276],
   },
   {
@@ -114,8 +117,9 @@ export const offices: Office[] = [
   {
     name: 'Manufacturing Site',
     kind: 'Manufacturing',
-    address: ['[Street address]', '[City, Postcode]', '[Country]'],
-    phone: '+00 000 000 0003',
+    address: ['Siyambalapitiya', 'Mawanella 71500', 'Sri Lanka'],
+    landline: '+94 35 223 4662',
+    phone: '+94 777 81 6662',
   },
   {
     name: 'Regional Office — Asia Pacific',

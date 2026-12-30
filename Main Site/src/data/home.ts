@@ -53,7 +53,7 @@ export const homeHero = {
 export const whoWeAre = {
   eyebrow: 'Who We Are',
   title: 'Transforming scientific discovery into meaningful care.',
-  body: 'Diplopharma brings together scientists, clinicians and manufacturing experts with one shared purpose: to translate what we learn about disease into medicines people can rely on. We work carefully, publish openly and measure success by what changes for patients.',
+  body: 'Diplo Pharma International brings together scientists, clinicians and manufacturing experts with one shared purpose: to translate what we learn about disease into medicines people can rely on. We work carefully, publish openly and measure success by what changes for patients.',
   cta: { label: 'About the company', to: '/about' },
   caption: 'Advancing global health',
   image: {

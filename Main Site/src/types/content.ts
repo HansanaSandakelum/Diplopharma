@@ -172,6 +172,7 @@ export interface Office {
   name: string
   kind: 'Headquarters' | 'Research' | 'Manufacturing' | 'Commercial office'
   address: string[]
+  landline?: string
   phone?: string
   email?: string
   /** For the embedded map: [lat, lon] */

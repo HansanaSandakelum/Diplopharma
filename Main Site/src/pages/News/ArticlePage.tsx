@@ -7,6 +7,7 @@ import { Reveal } from '@/components/motion/Reveal'
 import { SplitHeading } from '@/components/motion/SplitHeading'
 import { InsightsGrid } from '@/components/sections/InsightsGrid'
 import { Badge } from '@/components/ui/Badge'
+import { KeepEnglish } from '@/components/ui/KeepEnglish'
 import { Media } from '@/components/ui/Media'
 import { useToast } from '@/components/ui/toastContext'
 import { getInsight, insights } from '@/data/insights'
@@ -35,13 +36,15 @@ function TextLink({ href, children }: { href: string; children: ReactNode }) {
 }
 
 function RichText({ value }: { value: RichTextValue }) {
-  if (typeof value === 'string') return value
+  if (typeof value === 'string') return <KeepEnglish text={value} />
   return value.map((part, i) => {
-    if (typeof part === 'string') return part
+    if (typeof part === 'string') return <KeepEnglish key={i} text={part} />
     const text = part.bold ? (
-      <strong className="font-semibold text-ink">{part.text}</strong>
+      <strong className="font-semibold text-ink">
+        <KeepEnglish text={part.text} />
+      </strong>
     ) : (
-      part.text
+      <KeepEnglish text={part.text} />
     )
     return part.href ? (
       <TextLink key={i} href={part.href}>
@@ -56,13 +59,21 @@ function RichText({ value }: { value: RichTextValue }) {
 function Block({ block }: { block: ArticleBlock }) {
   switch (block.type) {
     case 'h2':
-      return <h2>{block.text}</h2>
+      return (
+        <h2>
+          <KeepEnglish text={block.text} />
+        </h2>
+      )
     case 'quote':
       return (
         <blockquote>
-          <p>“{block.text}”</p>
+          <p>
+            “<KeepEnglish text={block.text} />”
+          </p>
           {block.cite && (
-            <footer className="mt-3 font-sans text-sm text-muted not-italic">— {block.cite}</footer>
+            <footer className="mt-3 font-sans text-sm text-muted not-italic">
+              — <KeepEnglish text={block.cite} />
+            </footer>
           )}
         </blockquote>
       )
@@ -144,8 +155,12 @@ export default function ArticlePage() {
               immediate
               className="mt-6 text-[clamp(2rem,4.4vw,3.75rem)]"
             />
-            <p className="mt-6 text-xl text-ink-soft">{article.excerpt}</p>
-            <p className="mt-6 text-sm text-muted">By {article.author}</p>
+            <p className="mt-6 text-xl text-ink-soft">
+              <KeepEnglish text={article.excerpt} />
+            </p>
+            <p className="mt-6 text-sm text-muted">
+              By <KeepEnglish text={article.author} />
+            </p>
           </Container>
         </header>
 
@@ -171,14 +186,18 @@ export default function ArticlePage() {
                 <ol className="mt-4 list-decimal pl-6">
                   {article.sources.map((source) => (
                     <li key={source.href}>
-                      <TextLink href={source.href}>{source.label}</TextLink>
+                      <TextLink href={source.href}>
+                        <KeepEnglish text={source.label} />
+                      </TextLink>
                     </li>
                   ))}
                 </ol>
               </section>
             )}
             {article.note && (
-              <p className="mt-8 border-t border-line pt-6 text-sm text-muted">{article.note}</p>
+              <p className="mt-8 border-t border-line pt-6 text-sm text-muted">
+                <KeepEnglish text={article.note} />
+              </p>
             )}
           </div>
           <aside aria-label="Share this article" className="md:order-first">

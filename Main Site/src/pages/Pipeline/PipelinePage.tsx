@@ -14,7 +14,7 @@ export default function PipelinePage() {
     <>
       <Seo
         title="Pipeline"
-        description="Diplo Pharma's pipeline of medicines planned for our new pharmaceutical plant in Mawanella, Sri Lanka."
+        description="Diplo Pharma International's pipeline of medicines planned for our new pharmaceutical plant in Mawanella, Sri Lanka."
         path="/pipeline"
       />
       <PageHero

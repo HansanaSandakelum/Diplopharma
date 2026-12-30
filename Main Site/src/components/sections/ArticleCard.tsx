@@ -1,6 +1,7 @@
 import { ArrowRight } from 'lucide-react'
 import { Link } from 'react-router'
 import { Badge } from '@/components/ui/Badge'
+import { KeepEnglish } from '@/components/ui/KeepEnglish'
 import { Media } from '@/components/ui/Media'
 import { cn } from '@/lib/cn'
 import { formatDate } from '@/lib/formatters'
@@ -45,10 +46,12 @@ export function ArticleCard({
           to={`/news/${article.slug}`}
           className="after:absolute after:inset-0 after:content-[''] focus-visible:outline-none group-focus-within:underline"
         >
-          {article.title}
+          <KeepEnglish text={article.title} />
         </Link>
       </Heading>
-      <p className="mt-3 line-clamp-3 text-ink-soft">{article.excerpt}</p>
+      <p className="mt-3 line-clamp-3 text-ink-soft">
+        <KeepEnglish text={article.excerpt} />
+      </p>
       <span
         aria-hidden="true"
         className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-ink"

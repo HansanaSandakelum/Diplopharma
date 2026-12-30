@@ -8,6 +8,7 @@ import { Reveal } from '@/components/motion/Reveal'
 import { Stagger, StaggerItem } from '@/components/motion/Stagger'
 import { Badge } from '@/components/ui/Badge'
 import { Button } from '@/components/ui/Button'
+import { KeepEnglish } from '@/components/ui/KeepEnglish'
 import { offices, pharmacovigilance } from '@/data/site'
 
 const hq = offices.find((o) => o.coords)
@@ -50,7 +51,7 @@ export default function ContactPage() {
     <>
       <Seo
         title="Contact"
-        description="Contact Diplopharma: general enquiries, office locations and how to report a side effect."
+        description="Contact Diplo Pharma International: general enquiries, office locations and how to report a side effect."
         path="/contact"
       />
       <PageHero
@@ -124,13 +125,28 @@ export default function ContactPage() {
                   className="rounded-[var(--radius-card)] border border-line bg-white p-6"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <h3 className="font-sans text-base font-semibold">{office.name}</h3>
+                    <h3 className="font-sans text-base font-semibold">
+                      <KeepEnglish text={office.name} />
+                    </h3>
                     <Badge>{office.kind}</Badge>
                   </div>
                   <address className="mt-3 text-sm text-ink-soft not-italic">
                     {office.address.join(', ')}
                   </address>
                   <div className="mt-2 flex flex-wrap gap-x-5 text-sm">
+                    {office.landline && (
+                      <a
+                        href={`tel:${office.landline.replace(/\s/g, '')}`}
+                        className="inline-flex min-h-11 items-center gap-2 text-ink-soft hover:text-ink"
+                      >
+                        <Phone
+                          aria-hidden="true"
+                          strokeWidth={1.5}
+                          className="size-4 text-brand-600"
+                        />
+                        {office.landline}
+                      </a>
+                    )}
                     {office.phone && (
                       <a
                         href={`tel:${office.phone.replace(/\s/g, '')}`}

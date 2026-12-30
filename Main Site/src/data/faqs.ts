@@ -4,7 +4,7 @@ import type { Faq } from '@/types/content'
 
 export const faqs: Faq[] = [
   {
-    question: 'What does Diplopharma do?',
+    question: 'What does Diplo Pharma International do?',
     answer:
       'We are a research-driven pharmaceutical company. We discover, develop and manufacture medicines in areas of high unmet need, and we work with partners to make them available to the patients who need them.',
   },
@@ -24,7 +24,7 @@ export const faqs: Faq[] = [
       'Talk to your doctor first. Ongoing studies are listed on public registries such as ClinicalTrials.gov, where you can see eligibility criteria and study locations.',
   },
   {
-    question: 'Does Diplopharma partner with other organizations?',
+    question: 'Does Diplo Pharma International partner with other organizations?',
     answer:
       'Yes. We work with universities, biotech companies and distributors on licensing, co-development and research collaborations. Use our Partner With Us form to start a conversation.',
   },

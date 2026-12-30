@@ -21,7 +21,7 @@ export default function PartnerPage() {
     <>
       <Seo
         title="Partner With Us"
-        description="Talk to Diplopharma about licensing, co-development, distribution and research collaboration."
+        description="Talk to Diplo Pharma International about licensing, co-development, distribution and research collaboration."
         path="/partner"
       />
       <PageHero

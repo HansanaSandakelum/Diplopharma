@@ -14,7 +14,7 @@ export default function AreasIndexPage() {
     <>
       <Seo
         title="Therapeutic Areas"
-        description="Diplopharma focuses its research on six therapeutic areas with high unmet need: oncology, cardiovascular, immunology, neuroscience, metabolic health and infectious diseases."
+        description="Diplo Pharma International focuses its research on six therapeutic areas with high unmet need: oncology, cardiovascular, immunology, neuroscience, metabolic health and infectious diseases."
         path="/therapeutic-areas"
       />
       <PageHero

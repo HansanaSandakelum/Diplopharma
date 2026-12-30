@@ -18,7 +18,7 @@ export const insights: Insight[] = [
       'Single-cell tools are changing how we see cancer. Our teams explain what that means for designing the next generation of therapies.',
     category: 'Science',
     date: '2026-11-12',
-    author: 'Diplopharma R&D',
+    author: 'Diplo Pharma International R&D',
     featured: true,
     areas: ['dermatology'],
     image: {
@@ -71,7 +71,7 @@ export const insights: Insight[] = [
       'Sri Lankan doctors are seeing more people harmed by whitening creams. Here is what can be hidden inside, and how to choose more safely.',
     category: 'Patients',
     date: '2026-12-28',
-    author: 'Diplo Pharma',
+    author: 'Diplo Pharma International',
     areas: ['dermatology'],
     image: {
       src: '/images/area-dermatology.webp',
@@ -211,6 +211,271 @@ export const insights: Insight[] = [
     note: 'This information is for general education and does not replace advice from your doctor or pharmacist.',
   },
   {
+    slug: 'how-much-steroid-cream-fingertip-guide',
+    title: 'How much steroid cream is enough? The fingertip guide',
+    excerpt:
+      'Too little may not work, and too much for too long can thin the skin. One simple measure helps you get it right.',
+    category: 'Patients',
+    date: '2026-12-28',
+    author: 'Diplo Pharma International',
+    areas: ['dermatology'],
+    image: {
+      src: '/images/area-dermatology.webp',
+      avif: '/images/area-dermatology.avif',
+      width: 1600,
+      height: 1000,
+      alt: 'Dermatology',
+      hint: 'Dermatology cream image',
+      art: 'cells',
+    },
+    body: [
+      {
+        type: 'p',
+        text: '"Apply a thin layer" is common advice for steroid creams, but it leaves people guessing. Some use so little that the skin does not improve. Others use a strong cream for far longer than they should. The fingertip unit makes the amount easy to judge.',
+      },
+      { type: 'h2', text: 'What a fingertip unit is' },
+      {
+        type: 'p',
+        text: [
+          "Squeeze a line of cream along an adult's index finger, from the tip to the first crease. That is one fingertip unit, or ",
+          {
+            text: 'about half a gram from a standard tube',
+            href: 'https://aafp.org/afp/2021/0315/p337.html',
+          },
+          '. It covers an area about the size of two adult hands, counting the palm and fingers.',
+        ],
+      },
+      { type: 'h2', text: 'How much an adult needs' },
+      {
+        type: 'p',
+        text: 'These are the usual amounts for one application when the whole area is affected:',
+      },
+      {
+        type: 'ul',
+        items: [
+          'One hand, front and back: 1 unit',
+          'One foot: 2 units',
+          'Face and neck: 2.5 units',
+          'One arm: 3 units',
+          'One leg: 6 units',
+          'Front of the body: 7 units',
+          'Back of the body: 7 units',
+        ],
+      },
+      {
+        type: 'p',
+        text: "If only part of the area is affected, use less. Children need smaller amounts, so follow the doctor's instructions for a child.",
+      },
+      { type: 'h2', text: 'Strength matters too' },
+      {
+        type: 'p',
+        text: [
+          'Steroid creams are grouped as mild, moderate, potent and very potent. The gap between them is wide: ',
+          {
+            text: 'a potent steroid is 100 to 150 times as strong as hydrocortisone',
+            href: 'https://dermnetnz.org/topics/topical-steroid',
+          },
+          ', which is mild. This is why two creams that look the same should never be swapped without advice.',
+        ],
+      },
+      {
+        type: 'p',
+        text: 'The part of the body matters as well. The face, groin and skin folds are more sensitive, and the strongest steroids are generally avoided there and in children.',
+      },
+      { type: 'h2', text: 'How often and how long' },
+      {
+        type: 'p',
+        text: 'Steroid creams are usually applied once or twice a day. DermNet notes that after the first two or three applications, using one more than once a day brings no extra benefit. The best guide is what your doctor or pharmacist has told you.',
+      },
+      {
+        type: 'p',
+        text: [
+          'US family medicine guidance advises ',
+          {
+            text: 'no more than three weeks at a time for the strongest steroids',
+            href: 'https://aafp.org/afp/2021/0315/p337.html',
+          },
+          ', and no more than 12 weeks at a time for medium and high strengths. Many people need a much shorter course.',
+        ],
+      },
+      { type: 'h2', text: 'Using it safely' },
+      {
+        type: 'ul',
+        items: [
+          'Wash your hands before you apply the cream, and again afterwards unless you are treating your hands.',
+          'Apply it only to the affected skin.',
+          'Do not put it on cuts or open wounds.',
+          'Do not cover it with a dressing unless you were told to.',
+          'Do not share it, and never use it to lighten the skin.',
+        ],
+      },
+      { type: 'h2', text: 'Side effects to know about' },
+      {
+        type: 'p',
+        text: [
+          'Side effects are uncommon when steroid creams are used properly under medical supervision. Long use of a strong cream can cause thin skin, stretch marks, easy bruising and visible blood vessels. ',
+          {
+            text: 'Thinning can be very difficult to see in brown or black skin',
+            href: 'https://www.gov.uk/guidance/topical-corticosteroids-and-withdrawal-reactions',
+          },
+          ', so do not rely on appearance alone.',
+        ],
+      },
+      { type: 'h2', text: 'Stopping after long use' },
+      {
+        type: 'p',
+        text: 'A few people have a withdrawal reaction after they stop a strong steroid they used often or for a long time. The skin may burn, sting, itch intensely or peel, and the colour change can spread beyond the treated area. On darker skin this may look like darkening or greying instead of redness.',
+      },
+      {
+        type: 'p',
+        text: 'These reactions are thought to be rare. If you have used a steroid cream for a long time, talk to your doctor before you stop. If symptoms come back within two weeks of stopping, get advice before you start the cream again.',
+      },
+    ],
+    sources: [
+      {
+        label: 'Topical corticosteroids: choice and application, American Family Physician, 2021',
+        href: 'https://aafp.org/afp/2021/0315/p337.html',
+      },
+      { label: 'Topical steroid, DermNet', href: 'https://dermnetnz.org/topics/topical-steroid' },
+      {
+        label: 'Topical corticosteroids and withdrawal reactions, UK government guidance',
+        href: 'https://www.gov.uk/guidance/topical-corticosteroids-and-withdrawal-reactions',
+      },
+      {
+        label: 'How and when to use clobetasone, NHS',
+        href: 'https://www.nhs.uk/medicines/clobetasone/how-and-when-to-use-clobetasone',
+      },
+    ],
+    note: 'This information is for general education and does not replace advice from your doctor or pharmacist.',
+  },
+  {
+    slug: 'why-acne-treatments-are-combined',
+    title: 'Why acne treatments are often combined',
+    excerpt:
+      'Acne has more than one cause. Current guidelines favour treatments that work in different ways together.',
+    category: 'Science',
+    date: '2026-12-28',
+    author: 'Diplo Pharma International',
+    areas: ['dermatology'],
+    image: {
+      src: '/images/area-dermatology.webp',
+      avif: '/images/area-dermatology.avif',
+      width: 1600,
+      height: 1000,
+      alt: 'Dermatology',
+      hint: 'Dermatology cream image',
+      art: 'cells',
+    },
+    body: [
+      {
+        type: 'p',
+        text: 'Many people with acne are given two active ingredients instead of one, sometimes in a single tube. That does not mean the acne is severe. It reflects how acne forms.',
+      },
+      { type: 'h2', text: 'More than one cause' },
+      {
+        type: 'p',
+        text: 'A spot starts when a pore becomes blocked with oil and dead skin cells. Bacteria grow inside it, and the skin around it becomes inflamed. A single ingredient rarely deals with all of these steps.',
+      },
+      { type: 'h2', text: 'What each ingredient does' },
+      {
+        type: 'ul',
+        items: [
+          [
+            { text: 'Retinoids', bold: true },
+            ', such as adapalene and tretinoin, help keep pores clear and calm inflammation. Guidance for doctors calls them ',
+            {
+              text: 'cornerstone treatments',
+              href: 'https://www.aafp.org/pubs/afp/issues/2025/1100/practice-guidelines-acne-management.html',
+            },
+            '.',
+          ],
+          [
+            { text: 'Benzoyl peroxide', bold: true },
+            ' ',
+            {
+              text: 'reduces the amount of bacteria on the skin',
+              href: 'https://www.nhs.uk/medicines/benzoyl-peroxide/common-questions-about-benzoyl-peroxide/',
+            },
+            ' and helps improve spots.',
+          ],
+          [
+            { text: 'Topical antibiotics', bold: true },
+            ', such as clindamycin, act on bacteria and inflammation.',
+          ],
+        ],
+      },
+      { type: 'h2', text: 'Why antibiotics are not used alone' },
+      {
+        type: 'p',
+        text: [
+          'When bacteria meet the same antibiotic again and again, the ones that survive become harder to treat. For this reason, guidance says a topical antibiotic should not be the only acne treatment. ',
+          {
+            text: 'Adding benzoyl peroxide helps prevent antibiotic resistance',
+            href: 'https://www.aafp.org/pubs/afp/issues/2025/1100/practice-guidelines-acne-management.html',
+          },
+          '.',
+        ],
+      },
+      {
+        type: 'p',
+        text: 'The same idea applies to antibiotic tablets. They are used for moderate to severe acne together with benzoyl peroxide and other creams or gels.',
+      },
+      { type: 'h2', text: 'Not every pair can be mixed' },
+      {
+        type: 'p',
+        text: 'Adapalene can be used with benzoyl peroxide. Tretinoin breaks down when benzoyl peroxide is present, so the two may need to be applied at different times of day. A product that combines ingredients in one tube also makes a routine easier to follow. Ask your doctor or pharmacist before you add a second treatment yourself.',
+      },
+      { type: 'h2', text: 'Give it time' },
+      {
+        type: 'p',
+        text: [
+          'The American Academy of Dermatology says you should ',
+          {
+            text: 'notice some improvement in four to six weeks',
+            href: 'https://www.aad.org/public/diseases/acne/diy/wont-clear',
+          },
+          ' if a treatment works for you. Clearing can take two to three months or longer. Stopping after a week or two is a common reason for thinking a treatment has failed.',
+        ],
+      },
+      { type: 'h2', text: 'Tips for daily use' },
+      {
+        type: 'ul',
+        items: [
+          'Spread a thin layer over all the skin that tends to break out, not only on the spots.',
+          'Wash your face twice a day and after sweating. Washing more often can irritate the skin.',
+          'Do not scrub.',
+          'Expect some dryness or stinging. A moisturiser can help.',
+          'Use sunscreen every day.',
+          'Keep benzoyl peroxide away from your eyes, and from hair, clothes and towels, because it can bleach them.',
+        ],
+      },
+      { type: 'h2', text: 'When to see a doctor' },
+      {
+        type: 'p',
+        text: 'See a doctor if you have deep, painful lumps, because these can leave scars. Get advice too if a pharmacy treatment has not cleared your acne, or if acne is affecting how you feel. If you are pregnant or planning a pregnancy, check with your doctor before using any acne treatment.',
+      },
+    ],
+    sources: [
+      {
+        label: 'Acne management: practice guidelines, American Family Physician, 2025',
+        href: 'https://www.aafp.org/pubs/afp/issues/2025/1100/practice-guidelines-acne-management.html',
+      },
+      {
+        label: 'Common questions about benzoyl peroxide, NHS',
+        href: 'https://www.nhs.uk/medicines/benzoyl-peroxide/common-questions-about-benzoyl-peroxide/',
+      },
+      {
+        label: 'How and when to use benzoyl peroxide, NHS',
+        href: 'https://www.nhs.uk/medicines/benzoyl-peroxide/how-and-when-to-use-benzoyl-peroxide/',
+      },
+      {
+        label: "When acne won't clear, American Academy of Dermatology",
+        href: 'https://www.aad.org/public/diseases/acne/diy/wont-clear',
+      },
+    ],
+    note: 'This information is for general education and does not replace advice from your doctor or pharmacist.',
+  },
+  {
     slug: 'ai-in-early-discovery',
     title: 'Where AI is genuinely helping early drug discovery',
     excerpt:
@@ -293,7 +558,7 @@ export const insights: Insight[] = [
       'We are joining forces with an academic partner to study the biology of chronic inflammation.',
     category: 'Partnerships',
     date: '2026-09-04',
-    author: 'Diplopharma Newsroom',
+    author: 'Diplo Pharma International Newsroom',
     areas: ['oral-care'],
     image: {
       src: '/images/news-collab.webp',
@@ -307,7 +572,7 @@ export const insights: Insight[] = [
     body: [
       {
         type: 'p',
-        text: 'Diplopharma has entered a multi-year research collaboration focused on the immune pathways behind chronic inflammatory disease.',
+        text: 'Diplo Pharma International has entered a multi-year research collaboration focused on the immune pathways behind chronic inflammatory disease.',
       },
       {
         type: 'p',

@@ -4,6 +4,7 @@ import type { ReactNode } from 'react'
 import { Link } from 'react-router'
 import { PhaseBar } from '@/components/sections/PipelineTable'
 import { Badge } from '@/components/ui/Badge'
+import { KeepEnglish } from '@/components/ui/KeepEnglish'
 import { cosmeticPhases, type CosmeticProduct } from '@/data/cosmetics'
 import { cn } from '@/lib/cn'
 
@@ -56,7 +57,9 @@ function ProductRow({
             )}
           >
             <span className="col-span-2 flex items-center justify-between lg:col-span-1 lg:block">
-              <span className="font-display font-medium text-ink">{product.name}</span>
+              <span translate="no" className="notranslate font-display font-medium text-ink">
+                {product.name}
+              </span>
               <ChevronDown
                 aria-hidden="true"
                 strokeWidth={1.5}
@@ -67,7 +70,9 @@ function ProductRow({
               {product.form}
             </Cell>
             <Cell label="Strength & pack" className="text-ink">
-              {product.pack}
+              <span translate="no" className="notranslate">
+                {product.pack}
+              </span>
             </Cell>
             <Cell label="Area">
               <Badge className="whitespace-normal">{groupTitle}</Badge>
@@ -85,7 +90,9 @@ function ProductRow({
       <RadixAccordion.Content className="overflow-hidden data-[state=closed]:animate-accordion-up data-[state=open]:animate-accordion-down">
         <div className={cn('grid gap-4 px-5 pb-6 lg:gap-6 lg:px-4', COLS)}>
           <div className="lg:col-span-3 lg:col-start-2">
-            <p className="text-ink-soft">{product.summary}</p>
+            <p className="text-ink-soft">
+              <KeepEnglish text={product.summary} />
+            </p>
           </div>
           <div className="flex flex-col gap-3 text-sm lg:col-span-1">
             <Link

@@ -7,6 +7,7 @@ import { BodyFigure } from '@/components/art/BodyFigure'
 import { Section, SectionHeader } from '@/components/layout/Section'
 import { Reveal } from '@/components/motion/Reveal'
 import { IconChip } from '@/components/ui/IconChip'
+import { KeepEnglish } from '@/components/ui/KeepEnglish'
 import { bodyMapHeading } from '@/data/science'
 import { therapeuticAreas } from '@/data/therapeuticAreas'
 import { useMediaQuery } from '@/hooks/useMediaQuery'
@@ -32,7 +33,9 @@ function AreaPanel({ area }: { area: TherapeuticArea }) {
       transition={{ duration: 0.6, ease: EASE_OUT }}
     >
       <h3 className="text-[1.75rem] leading-tight">{area.heading}</h3>
-      <p className="mt-4 text-ink-soft">{area.body}</p>
+      <p className="mt-4 text-ink-soft">
+        <KeepEnglish text={area.body} />
+      </p>
 
       <div className="mt-8 flex items-center justify-between">
         <p className="text-eyebrow font-medium text-muted">Research focus</p>
@@ -74,7 +77,9 @@ function AreaPanel({ area }: { area: TherapeuticArea }) {
                   active ? 'text-ink' : 'text-muted hover:text-ink',
                 )}
               >
-                {topic.title}
+                <span>
+                  <KeepEnglish text={topic.title} />
+                </span>
                 <ArrowRight
                   aria-hidden="true"
                   strokeWidth={1.5}
@@ -92,7 +97,7 @@ function AreaPanel({ area }: { area: TherapeuticArea }) {
                     animate={{ opacity: 1, height: 'auto' }}
                     transition={{ duration: 0.4, ease: EASE_OUT }}
                   >
-                    {topic.body}
+                    <KeepEnglish text={topic.body} />
                   </motion.p>
                   <span className="absolute inset-x-0 -bottom-px h-0.5 bg-line" aria-hidden="true">
                     <motion.span

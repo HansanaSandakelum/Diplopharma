@@ -9,7 +9,7 @@ export const legalDocs: LegalDoc[] = [
     title: 'Privacy Policy',
     updated: '[DATE]',
     intro:
-      'This policy explains how Diplopharma collects, uses and protects personal information when you use this website or contact us.',
+      'This policy explains how Diplo Pharma International collects, uses and protects personal information when you use this website or contact us.',
     sections: [
       {
         heading: 'Who we are',
@@ -92,7 +92,7 @@ export const legalDocs: LegalDoc[] = [
     title: 'Accessibility Statement',
     updated: '[DATE]',
     intro:
-      'Diplopharma wants everyone to be able to use this website. We aim to meet the Web Content Accessibility Guidelines (WCAG) 2.2 at level AA.',
+      'Diplo Pharma International wants everyone to be able to use this website. We aim to meet the Web Content Accessibility Guidelines (WCAG) 2.2 at level AA.',
     sections: [
       {
         heading: 'What we do',

@@ -5,6 +5,7 @@ import { Seo } from '@/components/layout/Seo'
 import { SplitHeading } from '@/components/motion/SplitHeading'
 import { Button } from '@/components/ui/Button'
 import { Eyebrow } from '@/components/ui/Eyebrow'
+import { KeepEnglish } from '@/components/ui/KeepEnglish'
 import { getJob } from '@/data/jobs'
 import { formatDate } from '@/lib/formatters'
 import { jobPostingJsonLd } from '@/lib/seo'
@@ -80,8 +81,7 @@ export default function JobDetailPage() {
             </ul>
             <h2>Our commitment</h2>
             <p>
-              Diplopharma is an equal-opportunity employer. We welcome applications from everyone
-              and make reasonable adjustments throughout our hiring process.{' '}
+              <KeepEnglish text="Diplo Pharma International is an equal-opportunity employer. We welcome applications from everyone and make reasonable adjustments throughout our hiring process." />{' '}
               {/* TODO: confirm wording with HR/legal */}
             </p>
           </div>

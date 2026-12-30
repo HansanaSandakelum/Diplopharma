@@ -25,7 +25,7 @@ export default function CosmeticPipelinePage() {
     <>
       <Seo
         title="Cosmetic products"
-        description="Diplo Pharma's cosmetic skin care range, made in our certified cosmetics unit in Mawanella, Sri Lanka."
+        description="Diplo Pharma International's cosmetic skin care range, made in our certified cosmetics unit in Mawanella, Sri Lanka."
         path="/pipeline/cosmetic"
       />
       <PageHero

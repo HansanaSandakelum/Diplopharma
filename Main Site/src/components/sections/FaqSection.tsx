@@ -2,6 +2,7 @@ import { Section, SectionHeader } from '@/components/layout/Section'
 import { Reveal } from '@/components/motion/Reveal'
 import { AccordionItem, AccordionRoot } from '@/components/ui/Accordion'
 import { Button } from '@/components/ui/Button'
+import { KeepEnglish } from '@/components/ui/KeepEnglish'
 import { faqHeading } from '@/data/home'
 import { faqs } from '@/data/faqs'
 
@@ -31,8 +32,12 @@ export function FaqSection() {
             className="border-t border-line"
           >
             {faqs.map((faq, i) => (
-              <AccordionItem key={faq.question} value={`faq-${i}`} title={faq.question}>
-                {faq.answer}
+              <AccordionItem
+                key={faq.question}
+                value={`faq-${i}`}
+                title={<KeepEnglish text={faq.question} />}
+              >
+                <KeepEnglish text={faq.answer} />
               </AccordionItem>
             ))}
           </AccordionRoot>

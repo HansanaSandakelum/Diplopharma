@@ -6,6 +6,7 @@ import { Seo } from '@/components/layout/Seo'
 import { Stagger, StaggerItem } from '@/components/motion/Stagger'
 import { CtaPanel } from '@/components/sections/CtaPanel'
 import { IconChip } from '@/components/ui/IconChip'
+import { KeepEnglish } from '@/components/ui/KeepEnglish'
 import { Media } from '@/components/ui/Media'
 import { cosmeticCards } from '@/data/cosmetics'
 
@@ -19,7 +20,7 @@ export default function CosmeticAreasPage() {
       />
       <PageHero
         eyebrow="Cosmetic & Personal Care"
-        title={'Everyday care for\nhealthy-looking skin.'}
+        title={'Everyday care for\nhealthy‑looking skin.'}
         body="From daily moisturisers to sun care and baby care, our range is made in our own cosmetics unit in Mawanella, certified to ISO 9001:2015 and cosmetic GMP (ISO 22716)."
         art="molecule"
       />
@@ -44,7 +45,9 @@ export default function CosmeticAreasPage() {
                       {area.title}
                     </Link>
                   </h3>
-                  <p className="mt-2 flex-1 text-ink-soft">{area.short}</p>
+                  <p className="mt-2 flex-1 text-ink-soft">
+                    <KeepEnglish text={area.short} />
+                  </p>
                   <span
                     aria-hidden="true"
                     className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-ink"

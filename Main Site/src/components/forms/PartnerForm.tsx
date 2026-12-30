@@ -5,6 +5,7 @@ import { z } from 'zod'
 import { Button } from '@/components/ui/Button'
 import { Field, Honeypot, Input, Select, Textarea } from '@/components/ui/Field'
 import { fieldAria } from '@/components/ui/fieldAria'
+import { KeepEnglish } from '@/components/ui/KeepEnglish'
 import { useToast } from '@/components/ui/toastContext'
 import { partnershipTypes } from '@/data/forms'
 import { submitForm } from '@/lib/forms'
@@ -137,8 +138,7 @@ export function PartnerForm() {
             {...register('consent')}
           />
           <span>
-            I agree that Diplopharma may use my details to respond to this enquiry, as described in
-            the{' '}
+            <KeepEnglish text="I agree that Diplo Pharma International may use my details to respond to this enquiry, as described in the" />{' '}
             <Link to="/privacy" className="text-brand-700 underline underline-offset-4">
               privacy policy
             </Link>

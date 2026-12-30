@@ -4,6 +4,7 @@ import { SplitHeading } from '@/components/motion/SplitHeading'
 import { Button } from '@/components/ui/Button'
 import { Eyebrow } from '@/components/ui/Eyebrow'
 import { IconChip } from '@/components/ui/IconChip'
+import { KeepEnglish } from '@/components/ui/KeepEnglish'
 import { Media } from '@/components/ui/Media'
 import { whoWeAre } from '@/data/home'
 
@@ -24,7 +25,9 @@ export function WhoWeAre() {
           </Reveal>
           <SplitHeading text={whoWeAre.title} />
           <Reveal delay={0.1}>
-            <p className="mt-6 max-w-xl text-lg text-ink-soft">{whoWeAre.body}</p>
+            <p className="mt-6 max-w-xl text-lg text-ink-soft">
+              <KeepEnglish text={whoWeAre.body} />
+            </p>
           </Reveal>
           <Reveal delay={0.2} className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-6">
             <Button to={whoWeAre.cta.to} arrow>

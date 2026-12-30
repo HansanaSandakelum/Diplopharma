@@ -4,7 +4,7 @@ import type { ArtName, IconItem, ImageRef } from '@/types/content'
 
 // Photo: Unsplash (free licence) — see public/images/CREDITS.md
 export const scienceHero = {
-  kicker: 'Diplopharma Research',
+  kicker: 'Diplo Pharma International Research',
   image: {
     src: '/images/science-hero.webp',
     avif: '/images/science-hero.avif',

@@ -49,7 +49,7 @@ export default function NewsPage() {
     <>
       <Seo
         title="News & Insights"
-        description="News, research insights and stories from Diplopharma."
+        description="News, research insights and stories from Diplo Pharma International."
         path="/news"
       />
       <PageHero
